@@ -377,7 +377,54 @@ html,body{background:#000000!important;color:#ffffff!important}
 /* Keep the day columns visible but remove horizontal hourly rules in both views. */
 #page-history .tc-cell.drop-target{background:#293b44!important;outline:1px dashed #83c5dc!important;}
 @media(max-width:850px){#page-history .time-calendar{overflow-x:auto!important}}
-</style><style id="cloud-style">#authGate{position:fixed;inset:0;z-index:999999;background:#08090cf5;display:grid;place-items:center;padding:18px}#authGate[hidden]{display:none!important}#authForm{display:grid;gap:13px;width:min(420px,100%);padding:28px;background:#17191e;border:1px solid #4b505c;border-radius:20px}#authForm label{display:grid;gap:6px}#authForm input{padding:12px;border-radius:9px;background:#1c2028;color:white;border:1px solid #656c7a}#authError{color:#ffb6b6;font-size:13px}#signOut{padding:8px 10px!important;font-size:12px!important}#syncStatus{max-width:240px;overflow-wrap:anywhere}@media(max-width:600px){#standardCalendar.weekgrid,#page-history .tc-grid{min-width:980px!important}#standardCalendar{overflow-x:auto} .shell{padding:12px!important}.tabs .tab{font-size:11px!important}}</style></head><body><div id="authGate" role="dialog" aria-modal="true" aria-label="Tuition tracker sign in"><form id="authForm"><h2>Tuition Tracker</h2><p>Sign in to load your synced lessons.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="authError" role="alert"></div></form></div><main class="shell"><header><div><div class="eyebrow">V27</div><h1>Tuition Tracker</h1></div><div class="actions"><span id="syncStatus" role="status" style="font-size:12px;color:#b5d8d6">Sign in required</span><button class="btn" id="signOut" type="button">Sign out</button><button class="btn undo-btn" id="undoBtn" type="button" disabled title="Undo last change (Ctrl+Z)">↶ Undo</button><button class="btn" id="export">Export backup</button><button class="btn" id="import">Import backup</button><button class="btn" id="csv">Export CSV</button><input accept="application/json" hidden="" id="file" type="file"/></div></header><div class="live-status"><div class="status-tile"><span class="status-label">CURRENT DATE &amp; TIME</span><div class="clock-line"><span class="header-symbol" aria-hidden="true">📅</span><div aria-live="off" class="live-clock" id="liveClock"></div></div></div><div class="status-tile"><div class="clock-line"><span class="header-symbol" aria-hidden="true">📚</span><div class="next-lesson" id="nextLesson">Checking upcoming lessons…</div></div></div></div>
+</style><style id="cloud-style">#authGate{position:fixed;inset:0;z-index:999999;background:#08090cf5;display:grid;place-items:center;padding:18px}#authGate[hidden]{display:none!important}#authForm{display:grid;gap:13px;width:min(420px,100%);padding:28px;background:#17191e;border:1px solid #4b505c;border-radius:20px}#authForm label{display:grid;gap:6px}#authForm input{padding:12px;border-radius:9px;background:#1c2028;color:white;border:1px solid #656c7a}#authError{color:#ffb6b6;font-size:13px}#signOut{padding:8px 10px!important;font-size:12px!important}#syncStatus{max-width:240px;overflow-wrap:anywhere}@media(max-width:600px){#standardCalendar.weekgrid,#page-history .tc-grid{min-width:980px!important}#standardCalendar{overflow-x:auto} .shell{padding:12px!important}.tabs .tab{font-size:11px!important}}</style>
+<style id="mobile-three-day-swipe">
+/* Mobile-only: readable three-day columns, native horizontal swipe. */
+@media (max-width: 700px) {
+  #standardCalendar.weekgrid {
+    display: grid !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    grid-template-columns: 46px repeat(7, minmax(0, calc((100vw - 84px) / 3))) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x pan-y;
+    padding: 0 !important;
+  }
+  #standardCalendar .overview-day { scroll-snap-align: start; }
+  #standardCalendar .overview-day-name { font-size: 12px !important; }
+  #standardCalendar .overview-lesson { padding: 5px 17px 4px 5px !important; }
+  #standardCalendar .overview-time { font-size: 10px !important; }
+  #standardCalendar .overview-subject { font-size: 11px !important; }
+  #standardCalendar .overview-student { font-size: 10px !important; }
+  #page-history .time-calendar {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    touch-action: pan-x pan-y;
+    padding: 0 !important;
+  }
+  #page-history .tc-grid {
+    width: max-content !important;
+    min-width: 0 !important;
+    grid-template-columns: 46px repeat(7, minmax(0, calc((100vw - 84px) / 3))) !important;
+  }
+  #page-history .tc-head { scroll-snap-align: start; }
+  #page-history .tc-event { padding: 4px 5px !important; }
+  #page-history .tc-event strong { font-size: 10px !important; }
+  #page-history .tc-event .event-subject { font-size: 10px !important; }
+  #page-history .tc-event .event-student { font-size: 9px !important; }
+  #lessonHover, #dropPreview { max-width: calc(100vw - 24px) !important; }
+}
+</style>
+</head><body><div id="authGate" role="dialog" aria-modal="true" aria-label="Tuition tracker sign in"><form id="authForm"><h2>Tuition Tracker</h2><p>Sign in to load your synced lessons.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="authError" role="alert"></div></form></div><main class="shell"><header><div><div class="eyebrow">V27</div><h1>Tuition Tracker</h1></div><div class="actions"><span id="syncStatus" role="status" style="font-size:12px;color:#b5d8d6">Sign in required</span><button class="btn" id="signOut" type="button">Sign out</button><button class="btn undo-btn" id="undoBtn" type="button" disabled title="Undo last change (Ctrl+Z)">↶ Undo</button><button class="btn" id="export">Export backup</button><button class="btn" id="import">Import backup</button><button class="btn" id="csv">Export CSV</button><input accept="application/json" hidden="" id="file" type="file"/></div></header><div class="live-status"><div class="status-tile"><span class="status-label">CURRENT DATE &amp; TIME</span><div class="clock-line"><span class="header-symbol" aria-hidden="true">📅</span><div aria-live="off" class="live-clock" id="liveClock"></div></div></div><div class="status-tile"><div class="clock-line"><span class="header-symbol" aria-hidden="true">📚</span><div class="next-lesson" id="nextLesson">Checking upcoming lessons…</div></div></div></div>
 <nav aria-label="Tracker sections" class="tabs"><button class="tab active" data-tab="dashboard">◫ Overview</button><button class="tab" data-tab="history">▦ Weekly history</button><button class="tab" data-tab="lessons">✎ Manage Lessons</button></nav>
 <div class="tabpage active" id="page-dashboard"><div class="overviewOnly">
 <section class="panel calendarPanel"><div class="head"><div><h2>WEEKLY TIMETABLE</h2></div></div><div class="warning-area" id="regularWarnings"></div><div class="weekgrid" id="standardCalendar"></div></section>
