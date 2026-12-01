@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Tuition Tracker V22</title><style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;background:#0b1220;color:#eef5ff}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f5bc5a;outline-offset:2px}.shell{max-width:1480px;margin:auto;padding:24px}header,.head,.toolbar,.nav,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}h1{font-size:30px;margin:4px 0}h2{font-size:19px;margin:0}p,.sub{color:#a9bdd4;margin:5px 0}.eyebrow{font-size:12px;letter-spacing:1px;color:#78e3bd;text-transform:uppercase}.btn{background:#223653;color:#f3f8ff;border:1px solid #486080;border-radius:9px;padding:10px 13px;font-weight:650}.btn:hover{background:#355273}.primary{background:#2876cf;border-color:#2876cf}.good{background:#167a60;border-color:#269f7f}.danger{background:#54283a;border-color:#9a465f}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 20px}.stat{border:1px solid #38516e;border-radius:14px;background:#18283e;padding:16px}.stat small{display:block;color:#b7c9dc;font-size:13px}.stat strong{display:block;font-size:25px;margin-top:8px}.green strong,.money{color:#78e3bd}.panel{border:1px solid #334b69;border-radius:14px;background:#142238;margin:20px 0;overflow:hidden}.head{padding:18px;border-bottom:1px solid #314763}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1100px}th{text-align:left;color:#c1d7ec;background:#1d314c;font-size:12px;text-transform:uppercase;letter-spacing:.3px}th,td{padding:10px;border-bottom:1px solid #2c415a}td{font-size:13px}tr:hover td{background:#1b304b}.cell{width:100%;min-width:85px;background:#0d1b2e;color:#fff;border:1px solid #3a5575;border-radius:7px;padding:9px}.student{min-width:115px}.subject{min-width:175px}.time{min-width:110px}.small{min-width:70px}.remove{background:#51263a;color:#ffd4dc;border:1px solid #98516a;border-radius:8px;padding:8px}.note{padding:13px 18px;color:#b5c7db;font-size:13px}.pill{background:#244e4b;color:#a5f2d9;padding:4px 8px;border-radius:999px;font-size:12px}.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:14px}.day{background:#1b2d46;border:1px solid #36516d;border-radius:10px;padding:10px;min-height:135px}.day h3{margin:0 0 10px;font-size:13px;color:#a9c8eb}.event{background:#294568;border-left:3px solid #69b9ff;border-radius:7px;padding:8px;margin-bottom:8px;font-size:12px;overflow-wrap:anywhere}.event.extra{border-left-color:#ffcc78;background:#55462e}.event.cancel{opacity:.5;text-decoration:line-through}.event strong{display:block;margin-bottom:4px}.muted{color:#a9bed3}.formgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:10px;padding:16px}.field label{display:block;color:#c3d6ea;font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:10px;background:#0d1b2e;border:1px solid #426080;border-radius:8px;color:white}.formfoot{padding:0 16px 16px}.nav{padding:15px 18px;background:#1a2d45}.nav strong{font-size:18px}.status{padding:5px 8px;border-radius:8px;background:#294b63;color:#d3eafa}.status.done{background:#185843;color:#9ff2d1}.status.cancelled{background:#60343d;color:#ffd3d3}.foot{font-size:12px;color:#9cb4cf}.alert{color:#ffce82}.mini{font-size:12px;color:#a7bdd4}.compact{min-width:0}.compact td,.compact th{padding:10px}.weekSummary{padding:14px 18px;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #344b68;font-weight:700}.actions{margin:20px 0}@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.weekgrid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.stats{grid-template-columns:1fr}.weekgrid{grid-template-columns:1fr}.shell{padding:12px}}
+
+:root{color-scheme:dark;--accent:#79d7b4;--line:#304962;--bg:#091320}body{background:radial-gradient(ellipse at 90% 0%,#182e43 0%,transparent 40%),#091320;color:#f2f7ff} .shell{max-width:1700px;padding:clamp(14px,2vw,30px)}header{align-items:center}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.9px}h2{letter-spacing:-.35px}.eyebrow{font-weight:800;letter-spacing:1.5px}.tabs{display:flex;gap:7px;padding:6px;background:#15273b;border:1px solid #304860;border-radius:17px;width:max-content;max-width:100%;overflow:auto;margin:12px 0 20px}.tab{white-space:nowrap;border:0;color:#bdd0e3;background:transparent;border-radius:12px;padding:12px 20px;font-weight:750;transition:background .2s,color .2s,transform .2s}.tab:hover{background:#29435e;transform:translateY(-1px)}.tab.active{background:#68cda9;color:#082a27;box-shadow:0 4px 15px #0005}.tabpage{display:none;animation:pageIn .25s ease-out}.tabpage.active{display:block}@keyframes pageIn{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.overviewGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);gap:16px;align-items:start}.overviewGrid .panel{margin:0}.panel,.stat{background:#14273c;border:1px solid #34516a;border-radius:18px;box-shadow:0 8px 25px #0002}.panel{overflow:hidden}.head{padding:18px 20px}.stats{margin:14px 0 18px}.stat{padding:18px}.stat strong{letter-spacing:-.7px}.btn{border-radius:12px;padding:11px 15px;transition:transform .18s,background .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px #0003}.primary{background:#407fc8}.good{background:#21876a}.cell,.field input,.field select{background:#0e2033;border:1px solid #3e607b;border-radius:11px;transition:border-color .2s,box-shadow .2s,background .2s}.cell:hover,.field input:hover,.field select:hover{border-color:#79c9dd}.cell:focus,.field input:focus,.field select:focus{border-color:#7bd8b5;box-shadow:0 0 0 3px #4bd3a525;outline:none}.cell[type=time]{min-width:120px}select.cell, .field select{cursor:pointer}th{background:#203851;color:#d8e7f6}td{font-size:13px}tr:hover td{background:#203750}.day{background:#1b344d;border-radius:14px;transition:transform .2s,border-color .2s}.day:hover{transform:translateY(-2px);border-color:#71c7ab}.event{background:#2c4b68;border-radius:10px;transition:transform .2s}.event:hover{transform:translateX(2px)}.weekgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendarPanel .weekgrid{padding:12px}.projections{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.formgrid .field:first-child{grid-column:span 2}.formfoot{padding-top:3px}.pill{background:#23594d}.scroll{scrollbar-color:#4c7088 #14273c}.note{display:none}.actions{gap:9px}.extraStats{grid-template-columns:repeat(2,minmax(0,1fr))}button:focus-visible{outline:3px solid #ffd078} @media(max-width:1200px){.overviewGrid{grid-template-columns:1fr}.calendarPanel .weekgrid{grid-template-columns:repeat(7,minmax(130px,1fr));overflow:auto}}@media(max-width:800px){.calendarPanel .weekgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.formgrid{grid-template-columns:1fr}.formgrid .field:first-child{grid-column:span 1}.stats,.projections,.extraStats{grid-template-columns:1fr}.tabs{width:100%}.tab{padding:11px}.weekgrid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* V5: editorial charcoal + warm ivory + tangerine design system */
+:root{font-family:"Aptos","Segoe UI",system-ui,sans-serif!important;color-scheme:dark;--accent:#f5a66d;--line:#514b49;--bg:#17191c}
+body{background:radial-gradient(circle at 100% 0%,#35312e 0%,transparent 38%),radial-gradient(circle at 0% 90%,#242f2d 0%,transparent 40%),#17191c!important;color:#f6f0e8!important;font-size:14px}
+.shell{max-width:1700px;padding:clamp(16px,2.4vw,36px)}
+header{border-bottom:1px solid #454341;padding-bottom:20px;margin-bottom:20px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(34px,3.8vw,49px);letter-spacing:-1.7px;color:#fff4e8}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:22px;letter-spacing:-.5px;color:#fff4e8}
+.eyebrow{color:#f3ad7a;font-size:11px;letter-spacing:2px}
+.tabs{background:#252729;border:1px solid #4b4a48;border-radius:18px;padding:6px;gap:6px;box-shadow:0 8px 30px #0002}
+.tab{border-radius:13px;color:#cfc7bd;font-size:14px;transition:background .2s,color .2s,transform .2s}
+.tab:hover{background:#3c3b39;color:#fff;transform:translateY(-1px)}
+.tab.active{background:#f4ad7d!important;color:#2c211c!important;box-shadow:0 4px 14px #0004}
+.panel,.stat{background:#242729!important;border:1px solid #484744!important;border-radius:20px!important;box-shadow:0 12px 30px #0002}
+.stat{padding:21px 20px!important;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:20px;top:0;width:38px;height:3px;background:#e6a477;border-radius:0 0 5px 5px}
+.stat small{color:#c8c0b6;font-size:12px;letter-spacing:.2px}
+.stat strong{font-size:clamp(22px,2.2vw,31px);font-weight:750;color:#f6efe6;letter-spacing:-1px}
+.green strong,.money{color:#a9e2c5!important}
+.head{border-bottom:1px solid #444644;padding:19px 20px}
+.btn{background:#353838!important;color:#f7efe5!important;border:1px solid #66605a!important;border-radius:12px;font-weight:650;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{background:#4a4945!important;transform:translateY(-2px);box-shadow:0 6px 20px #0004}
+.btn.primary,.primary{background:#e99c69!important;color:#261c17!important;border-color:#e99c69!important}
+.btn.primary:hover{background:#f7b88b!important}
+.btn.good,.good{background:#8bc6a6!important;color:#1c2a23!important;border-color:#8bc6a6!important}
+.btn.danger,.danger{background:#503438!important;color:#ffdfd9!important;border-color:#9b6568!important}
+.cell,.field input,.field select{background:#191e20!important;color:#f9f1e7!important;border:1px solid #5a5b56!important;border-radius:12px!important;padding:11px!important;transition:border-color .18s,box-shadow .18s,transform .18s}
+.cell:hover,.field input:hover,.field select:hover{border-color:#e4a77f!important}
+.cell:focus,.field input:focus,.field select:focus{border-color:#f5b487!important;box-shadow:0 0 0 3px #efac8030!important;outline:none}
+select.cell,.field select{background-color:#1b2021!important}
+th{background:#303332!important;color:#e6d4c2!important;font-size:11px;letter-spacing:.8px}
+th,td{border-bottom:1px solid #424643!important}
+tr:hover td{background:#343936!important}
+.pill{background:#3d5348!important;color:#c1f1d6!important}
+.day{background:#303533!important;border:1px solid #505750!important;border-radius:15px!important;min-height:145px}
+.day h3{color:#f4b88c!important;letter-spacing:1px;font-weight:800}
+.day:hover{border-color:#e6a477!important;transform:translateY(-2px)}
+.event{background:#404d48!important;border-left:3px solid #b6dec6!important;border-radius:11px!important;color:#f7f1e7}
+.event.extra{background:#5a493e!important;border-left-color:#f4b17f!important}
+.nav{background:#2d302f!important;border-bottom:1px solid #474a47}
+.weekSummary{border-top:1px solid #50514b;color:#f0e8dc}
+.status{background:#454a49!important;color:#f5eee6!important;border:1px solid #686b64}
+.status.done{background:#35584a!important;color:#c2f4d9!important}
+.status.cancelled{background:#623c40!important;color:#ffdddd!important}
+.remove{background:#54383a;color:#ffdbd7;border:1px solid #a26c6e;border-radius:10px}
+.foot,.mini{color:#bdb6ac}.alert{color:#ffc38e}
+.tabpage.active{animation:softReveal .26s cubic-bezier(.2,.7,.3,1)}
+@keyframes softReveal{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Week-specific scheduling controls */
+#actualCalendar .day{transition:border-color .18s,background .18s,transform .18s;min-height:155px}
+#actualCalendar .day.drop-target{border:2px dashed #e9a56d;background:#3b352d;transform:translateY(-2px)}
+#actualCalendar .event{cursor:grab;transition:transform .15s,box-shadow .15s}
+#actualCalendar .event:hover{transform:translateY(-2px);box-shadow:0 5px 16px #0003}
+#actualCalendar .event:active{cursor:grabbing}
+#actualCalendar .event.dragging{opacity:.45}
+#weekBody .cell{min-width:108px}
+#weekBody input[type=date]{min-width:145px}
+.historyTip{font-size:12px;color:#b6aa9c;padding:4px 18px 14px}
+@media(prefers-reduced-motion:reduce){#actualCalendar .day,#actualCalendar .event{transition:none}}
+
+#actualCalendar .day.is-today{border:2px solid #e6a86e;box-shadow:0 0 0 2px rgba(230,168,110,.12);position:relative}
+#actualCalendar .day.is-today h3::after{content:' · TODAY';font-size:10px;color:#e6a86e;font-weight:800;letter-spacing:.04em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.caltools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px 5px}.switcher{display:flex;gap:6px}.switcher .btn{border-radius:999px}.switcher .btn.active{background:#e6aa73;color:#1c2528;border-color:#e6aa73}.warning-area{padding:0 12px}.conflict-warning{background:#4d322b;color:#ffe4c7;border:1px solid #b77b53;padding:9px 12px;margin:7px 0;border-radius:12px;font-size:12px}.conflict-ok{color:#a5d8b7;font-size:12px}.time-calendar{overflow-x:auto;padding:12px 14px 20px}.tc-grid{display:grid;grid-template-columns:65px repeat(7,minmax(125px,1fr));min-width:980px;position:relative}.tc-head{background:#253b3a;color:#f9f0df;padding:12px 6px;text-align:center;font-size:12px;font-weight:750;border-right:1px solid #51615b;position:sticky;top:0;z-index:4}.tc-head.today{color:#f2b16d}.tc-time{height:65px;font-size:11px;color:#b7c5bc;padding:5px 8px;border-top:1px solid #40504c}.tc-cell{height:65px;border-top:1px solid #40504c;border-right:1px solid #40504c;position:relative;background:#182a2a}.tc-cell:nth-child(even){background:#1b2e2c}.tc-cell.drop-target{background:#4c5e4b;outline:2px dashed #e6aa73;outline-offset:-2px}.tc-event{position:absolute;left:4px;right:4px;background:#b3d3be;color:#172b26;border-left:4px solid #e6aa73;border-radius:10px;padding:6px;overflow:hidden;font-size:11px;line-height:1.25;cursor:grab;z-index:2;box-shadow:0 3px 9px #0004;transition:filter .15s,transform .15s}.tc-event:hover{filter:brightness(1.08);transform:translateY(-1px)}.tc-event.extra{background:#efd0aa}.tc-event.cancelled{opacity:.45;text-decoration:line-through}.tc-event strong{display:block}.tc-event .tc-meta{font-size:10px;margin-top:3px}.tc-event.overlap{background:#ffb6a5;border-color:#b34638}.tc-unscheduled{padding:8px 16px;color:#d6b58f;font-size:12px}.tc-legend{font-size:12px;color:#b4c9bf;padding:0 16px 10px}.time-calendar[hidden],#actualCalendar[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.tc-event{transition:none}}
+
+/* V18: restrained iconography and accessible status tiles */
+.clock-line{display:flex;align-items:center;gap:16px;min-width:0}
+.header-symbol{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:rgba(190,141,91,.15);border:1px solid rgba(206,156,106,.25);font-size:23px}
+.clock-line .live-clock,.clock-line .next-lesson{min-width:0;overflow-wrap:anywhere}
+.tabs .tab{transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.tabs .tab:hover{transform:translateY(-2px)}
+#standardCalendar .overview-remove{z-index:20;touch-action:manipulation;pointer-events:auto;box-shadow:0 2px 7px rgba(0,0,0,.25)}
+#standardCalendar .overview-remove:focus-visible{outline:3px solid #ffd19a;outline-offset:2px}
+@media(max-width:620px){.header-symbol{flex-basis:36px;width:36px;height:36px;font-size:18px}.clock-line{gap:9px}}
+</style><style>
+/* V9 — calm editorial dashboard */
+.live-status{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 17px;background:#252b2a;border:1px solid #494b45;border-radius:17px;margin:-3px 0 19px}
+.live-clock{font-weight:800;font-size:15px;color:#f6bd92;font-variant-numeric:tabular-nums}.next-lesson{font-size:13px;color:#e5e2d8}.next-lesson strong{color:#b4e2c6}
+.overviewOnly{display:block}.overviewOnly .panel{margin:0}.calendarPanel .weekgrid{display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;overflow:visible!important}
+.calendarPanel .day{display:grid!important;grid-template-columns:150px minmax(0,1fr);align-items:start;gap:16px;min-height:78px!important;margin:0!important;padding:16px 20px!important;background:transparent!important;border:0!important;border-bottom:1px solid #484b46!important;border-radius:0!important;transform:none!important}
+.calendarPanel .day:last-child{border-bottom:0!important}.calendarPanel .day h3{margin:6px 0!important;font-size:13px!important;letter-spacing:1.3px}.calendarPanel .event{display:inline-block;vertical-align:top;margin:0 9px 7px 0;min-width:175px;max-width:300px;padding:10px 13px!important;border-radius:12px!important;background:#36433e!important;font-size:12px}.calendarPanel .event strong{color:#f8cfac}.calendarPanel .day .mini{align-self:center}
+#page-lessons .panel{margin-top:0}.tabpage .panel{overflow:hidden}.tabs{width:100%;justify-content:flex-start}.tab{padding:12px 23px}
+#page-history .caltools{padding:0 16px}#page-history .time-calendar{padding:15px 18px 20px}#page-history .tc-grid{grid-template-columns:65px repeat(7,minmax(135px,1fr));min-width:1010px}#page-history .tc-head{background:#313a36;border-color:#4a554d;border-radius:0;font-size:12px}#page-history .tc-time{height:76px;border-color:#414a45}#page-history .tc-cell{height:76px;background:#222b29!important;border-color:#39423e}#page-history .tc-cell:nth-child(odd){background:#262f2b!important}#page-history .tc-event{background:#b4d8c1!important;border-left:4px solid #e8a46c!important;border-radius:9px!important;padding:8px!important;box-shadow:0 5px 13px #0005;font-size:12px!important;overflow:hidden}#page-history .tc-event.extra{background:#e7c49c!important}#page-history .tc-event.overlap{background:#ffb7a5!important}#page-history .tc-event .tc-meta{font-size:10px}#page-history .tc-legend{display:none!important}
+@media(max-width:650px){.calendarPanel .day{grid-template-columns:82px minmax(0,1fr);gap:7px;padding:13px!important}.calendarPanel .event{min-width:0;width:100%;max-width:100%}.live-status{align-items:flex-start}.next-lesson{width:100%}}
+</style><style id="v10-style">
+.calendarPanel .day{grid-template-columns:118px minmax(0,1fr)!important;align-items:center!important}
+.calendarPanel .day .lesson-strip{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:stretch}
+.calendarPanel .event{display:flex!important;flex-direction:column!important;min-width:190px!important;max-width:255px!important;margin:0!important;gap:3px}
+.calendarPanel .event .event-subject{font-size:13px;font-weight:750;color:#f3eee3}
+.calendarPanel .event .event-student{font-size:12px;color:#c8d5ca}
+#page-history .time-calendar{overflow:hidden;padding:10px 14px!important}
+#page-history .tc-grid{min-width:0!important;grid-template-columns:48px repeat(7,minmax(0,1fr))!important}
+#page-history .tc-time{height:var(--slot-h,30px)!important;font-size:10px;padding:2px 4px!important}
+#page-history .tc-cell{height:var(--slot-h,30px)!important}
+#page-history .tc-head{padding:6px 2px!important;font-size:11px!important}
+#page-history .tc-event{font-size:10px!important;padding:4px!important;border-radius:7px!important;line-height:1.18!important}
+#page-history .tc-event strong{font-size:10px!important}
+#page-history .tc-event .tc-meta{font-size:9px!important}
+#page-history .tc-event .event-subject{font-weight:750}
+#page-history .tc-event .event-student{opacity:.8}
+#page-history .panel>.scroll{max-height:190px;overflow:auto}
+#page-history .nav{padding:9px 16px}
+#page-history .head{padding:12px 18px}
+#page-history .weekSummary{padding:8px 16px}
+#page-history .caltools{padding:4px 16px}
+.live-status{font-size:1.12em!important}.live-status strong,.next-lesson strong{font-size:1.18em!important}
+#dropPreview{position:fixed;z-index:9999;pointer-events:none;background:#f5e6cc;color:#25302b;border:1px solid #e8a46c;box-shadow:0 12px 35px #0007;border-radius:16px;padding:12px 16px;min-width:175px;max-width:260px;font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .13s,transform .13s}
+#dropPreview.show{opacity:1;transform:translateY(0)}#dropPreview strong{display:block;margin-bottom:5px}
+#dropPreview .preview-sub{color:#57645b;font-size:11px}
+#calendarZoom{display:inline-flex;gap:6px;align-items:center;color:#c9d7ca;font-size:12px;margin-left:10px}
+#calendarZoom button{background:#36453e;border:1px solid #617267;color:#fff;border-radius:9px;padding:5px 10px;cursor:pointer}
+#calendarZoom button:hover{background:#516b5a}
+@media(max-width:850px){#page-history .time-calendar{overflow-x:auto}#page-history .tc-grid{min-width:800px!important}}
+</style><style id="v11-style">
+/* V11: proportional horizontal overview timeline */
+.calendarPanel .day .lesson-strip.timeline-strip{display:block!important;position:relative;min-height:77px;overflow-x:auto;overflow-y:hidden;width:100%;min-width:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(100% / 17 - 1px),rgba(255,255,255,.045) calc(100% / 17 - 1px),rgba(255,255,255,.045) calc(100% / 17));}
+.calendarPanel .lesson-strip.timeline-strip .event{position:absolute!important;top:6px!important;min-width:0!important;max-width:none!important;height:65px!important;overflow:hidden!important;white-space:nowrap;text-overflow:ellipsis;margin:0!important;}
+.calendarPanel .day{align-items:center!important}
+#page-history .tc-event{min-width:0!important;overflow:hidden!important;white-space:nowrap!important;z-index:3!important;}
+#page-history .tc-event strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9px!important}
+#page-history .tc-event .event-subject{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#page-history .tc-event .event-student{display:none}
+#lessonHover,#dropPreview{position:fixed;z-index:10001;pointer-events:none;background:#f5e6cc;color:#25302b;border:1px solid #e8a46c;box-shadow:0 12px 35px #0007;border-radius:14px;padding:12px 14px;width:270px;max-width:270px;font-size:13px;line-height:1.5;opacity:0;transition:opacity .12s ease}
+#lessonHover.show,#dropPreview.show{opacity:1}
+#lessonHover strong,#dropPreview strong{display:block;margin-bottom:4px}
+#connectorLayer{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;display:none;overflow:visible}
+#bubbleConnector{stroke:#f0bc86;stroke-width:2;stroke-dasharray:5 4;stroke-linecap:round}
+@media(max-width:850px){.calendarPanel .day .lesson-strip.timeline-strip{min-width:720px}.calendarPanel .day{overflow-x:auto}}
+</style><style id="v12-style">
+/* V12: calm high-contrast header with two distinct cards */
+.live-status{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;background:transparent!important;border:0!important;padding:0!important;margin:4px 0 19px!important}
+.status-tile{background:#28322d;border:1px solid #526356;border-radius:18px;padding:17px 20px;min-width:0;box-shadow:0 5px 16px #0002}
+.status-label{display:block;color:#afc5b5;font-size:11px;font-weight:750;letter-spacing:.11em;margin-bottom:9px}
+.live-clock{font-size:clamp(17px,1.75vw,24px)!important;line-height:1.35!important;color:#ffcf9f!important;font-weight:800!important}
+.next-lesson{font-size:clamp(16px,1.55vw,21px)!important;line-height:1.4!important;font-weight:650;color:#f1f0e7!important}
+.next-lesson strong{font-size:inherit!important;color:#b7e6c8!important}
+/* Time-proportional overview with intentionally abbreviated visible labels; full details on hover */
+.calendarPanel .lesson-strip.timeline-strip .event{min-width:0!important;padding:9px 10px!important;overflow:hidden!important;white-space:nowrap!important;cursor:help}
+.calendarPanel .lesson-strip.timeline-strip .event strong{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendarPanel .lesson-strip.timeline-strip .event .event-subject{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendarPanel .lesson-strip.timeline-strip .event .event-student{display:none!important}
+/* One consistent tooltip for overview and weekly history */
+#lessonHover{width:290px!important;max-width:min(290px,calc(100vw - 24px))!important;padding:15px 17px!important;background:#f7efdf!important;color:#26352e!important;border:1px solid #d8b98c!important;border-radius:16px!important;box-shadow:0 16px 40px #0007!important;line-height:1.35!important}
+#lessonHover .tip-heading{font-size:15px;font-weight:800;line-height:1.3;margin-bottom:10px;white-space:normal;overflow-wrap:anywhere;color:#244534}
+#lessonHover .tip-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid #e5d9c5;font-size:13px;align-items:start}
+#lessonHover .tip-label{font-weight:750;color:#4b6554}
+#lessonHover .tip-value{color:#26352e;overflow-wrap:anywhere}
+@media(max-width:720px){.live-status{grid-template-columns:1fr!important}.status-tile{padding:13px 15px}.calendarPanel .day .lesson-strip.timeline-strip{min-width:680px}}
+
+/* V14 refinements */
+header .actions .btn{padding:7px 10px;font-size:12px;border-radius:9px}
+.status-label{display:none!important}.status-tile{padding:19px 22px}.live-clock{font-size:clamp(20px,2.2vw,29px)!important}.next-lesson{font-size:clamp(18px,2vw,26px)!important}
+.calendarPanel .lesson-strip.timeline-strip{overflow-x:auto!important;overflow-y:hidden!important;min-width:850px!important;background-size:auto!important}
+.calendarPanel .lesson-strip.timeline-strip .event{height:64px!important;overflow:hidden!important;white-space:normal!important}
+.calendarPanel .lesson-strip.timeline-strip .event strong{font-size:12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendarPanel .lesson-strip.timeline-strip .event .event-subject{font-size:12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lessonHover .tip-row:first-child{border-top:0}#lessonHover .tip-row{grid-template-columns:82px minmax(0,1fr);font-size:13px;line-height:1.45;padding:8px 0}
+.history-edit-hint{padding:0 17px 13px;color:#9db0a4;font-size:12px}
+.lesson-dialog{background:#27342e;color:#f6f0e6;border:1px solid #79947f;border-radius:19px;padding:24px;width:min(420px,calc(100vw - 30px));box-shadow:0 20px 65px #0009}
+.lesson-dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.lesson-dialog form{display:grid;gap:13px}.lesson-dialog h2{margin:0}.lesson-dialog label{display:grid;gap:6px;font-size:13px;color:#c9dacd}.lesson-dialog input,.lesson-dialog select{background:#182820;border:1px solid #60766b;color:white;padding:11px;border-radius:10px;width:100%}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
+.tc-event{cursor:pointer!important}
+</style><style id="v15-overview-drag">
+#standardCalendar .overview-movable{cursor:grab}
+#standardCalendar .overview-movable:active{cursor:grabbing}
+#standardCalendar .overview-movable.dragging{opacity:.5}
+#standardCalendar .overview-day.overview-drop-target{background:rgba(121,215,180,.10);outline:2px dashed #e6aa73;outline-offset:-3px;border-radius:12px}
+</style><style id="v14-overview-fix">
+#standardCalendar.weekgrid{display:flex!important;flex-direction:column!important;gap:0!important;padding:0!important;overflow:visible!important}
+#standardCalendar .overview-day{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;min-height:91px;padding:12px 18px;border-bottom:1px solid #56534b;gap:12px}
+#standardCalendar .overview-day:last-child{border-bottom:0}
+#standardCalendar .overview-day-name{color:#f4b88c;font-weight:800;font-size:14px;letter-spacing:.07em}
+#standardCalendar .overview-day-name span{display:block;font-size:11px;color:#b9b8ac;margin-top:5px;letter-spacing:0}
+#standardCalendar .overview-track{display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;min-width:0;gap:10px;padding:6px 3px 12px;scrollbar-width:thin;scrollbar-color:#8d8c79 transparent}
+#standardCalendar .overview-lesson{box-sizing:border-box;flex:0 0 205px;width:205px;min-width:205px;min-height:68px;padding:10px 12px;background:#354a40;border:1px solid #779885;border-left:4px solid #a7d6b8;border-radius:12px;color:#f8f5ed;display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:default;transition:background .16s,border-color .16s}
+#standardCalendar .overview-lesson:hover,#standardCalendar .overview-lesson:focus-visible{background:#425f50;border-color:#c5e5cc;outline:none}
+#standardCalendar .overview-extra{background:#5b4537;border-color:#b67e53;border-left-color:#f2ac72}
+#standardCalendar .overview-extra:hover,#standardCalendar .overview-extra:focus-visible{background:#70533e;border-color:#e8b07c}
+#standardCalendar .overview-cancelled{opacity:.55}
+#standardCalendar .overview-time{font-size:13px;font-weight:800;white-space:nowrap;color:#f9dfc7}
+#standardCalendar .overview-subject{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#standardCalendar .overview-student{font-size:11px;color:#cdd9d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#standardCalendar .overview-empty{font-size:12px;color:#9fada3}
+@media(max-width:650px){#standardCalendar .overview-day{grid-template-columns:64px minmax(0,1fr);padding:10px 8px;gap:6px}#standardCalendar .overview-lesson{flex-basis:190px;width:190px;min-width:190px}}
+</style><style>
+.editor-subtabs{display:flex;gap:8px;margin:4px 0 16px;padding:5px;width:max-content;background:#242b29;border:1px solid #615e52;border-radius:16px}
+.editor-subtab{border:0;border-radius:12px;background:transparent;color:#d3d0c5;font:inherit;font-weight:750;padding:11px 20px;cursor:pointer;transition:background .18s,transform .18s}
+.editor-subtab:hover{background:#46453d;transform:translateY(-1px)}
+.editor-subtab.active{background:#d6ad86;color:#28251f;box-shadow:0 3px 12px #0003}
+.editor-pane{display:none}.editor-pane.active{display:block;animation:pageIn .22s ease-out}
+#standardCalendar .overview-lesson{position:relative;padding-right:33px}
+#standardCalendar .overview-remove{position:absolute;top:5px;right:5px;border:1px solid #c9a89a;background:#493c36;color:#ffddc6;border-radius:9px;width:25px;height:25px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;cursor:pointer;z-index:3;line-height:1}
+#standardCalendar .overview-remove:hover{background:#854c3b;color:white}
+@media(max-width:550px){.editor-subtabs{width:100%}.editor-subtab{flex:1;padding:11px 9px}}
+</style><style>
+/* V17: evenly distributed rounded navigation */
+.tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;max-width:100%!important;gap:10px!important;padding:7px!important;border-radius:22px!important;overflow:visible!important}
+.tabs .tab{width:100%;min-width:0;display:flex;justify-content:center;align-items:center;text-align:center;border-radius:17px!important;padding:15px 12px!important;font-size:15px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease!important}
+.tabs .tab:hover{transform:translateY(-2px) scale(1.01)}
+.tabs .tab.active{box-shadow:0 7px 22px #0004, inset 0 1px 0 #ffffff45!important}
+.bottom-metrics{margin:28px 0 18px;padding-top:18px;border-top:1px solid #716758}
+.bottom-metrics h2{font-size:17px;margin:0 0 12px;color:#e9ddc8}
+.bottom-metrics .stats{margin:0 0 12px}
+.undo-btn{background:#51463d!important;border-color:#a3896d!important;color:#fff2db!important;border-radius:999px!important}
+.undo-btn:disabled{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+@media(max-width:560px){.tabs{gap:5px!important;padding:5px!important}.tabs .tab{font-size:12px;padding:12px 4px!important}.bottom-metrics .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V20 targeted adjustments: retain V18 structure, clock, controls and positioning. */
+:root{background:#08090c!important;color:#f2f2f5!important}
+body{background:#08090c!important;color:#f2f2f5!important}
+.panel,.stat,.status-tile{background:#17191e!important;border-color:#363941!important}
+.tabs,.editor-subtabs{background:#17191e!important;border-color:#343740!important}
+.tab,.editor-subtab{color:#d2d4da!important}
+.tab.active,.editor-subtab.active{background:#343b48!important;color:#f7f8fa!important}
+.btn{background:#292d35!important;border-color:#4b505c!important;color:#f5f6f8!important}
+.btn:hover{background:#3b414d!important}
+.btn.primary,.btn.good{background:#394e58!important;border-color:#6c8b9a!important}
+.btn.danger{background:#3c292e!important;border-color:#86535e!important}
+.eyebrow,.money,.green strong{color:#9dc3c0!important}
+.live-clock{color:#e5e7ed!important}
+.next-lesson,.next-lesson strong{color:#d7e3e5!important}
+.head,.nav,.caltools{border-color:#383b44!important}
+.cell,input,select{background:#24272e!important;border-color:#464a55!important;color:#f2f3f7!important}
+th{background:#252830!important;color:#e1e2e7!important}
+td{background:#17191e!important;color:#f0f1f4!important;border-color:#383b44!important}
+#page-history .time-calendar{background:#17191e!important}
+#page-history .tc-grid{background:#17191e!important}
+#page-history .tc-head,#page-history .tc-time{color:#c8cbd3!important}
+#page-history .tc-cell{border-color:#2d3037!important}
+#standardCalendar.weekgrid{display:flex!important;flex-direction:column!important;gap:0!important}
+#standardCalendar .overview-day{grid-template-columns:110px minmax(0,1fr)!important;align-items:start!important;background:#17191e!important;border-bottom:1px solid #33363e!important}
+#standardCalendar .overview-day-name{color:#d9dce3!important}
+#standardCalendar .overview-day-name span{color:#999fa9!important}
+#standardCalendar .overview-track{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;overflow:visible!important;padding:4px 8px 10px!important;min-height:55px!important;background:none!important}
+#standardCalendar .overview-lesson{flex:none!important;width:min(100%,480px)!important;min-width:0!important;max-width:480px!important;min-height:67px!important;margin-left:0!important;background:#29383b!important;border:1px solid #5a777a!important;border-left:4px solid #8fb6b7!important;color:#f5f7f8!important}
+#standardCalendar .overview-lesson:hover{background:#35484b!important;border-color:#a7c8ca!important}
+#standardCalendar .overview-extra{background:#393044!important;border-color:#79658f!important;border-left-color:#b4a0cf!important}
+#standardCalendar .overview-extra:hover{background:#493b58!important}
+#standardCalendar .overview-time{color:#e7e8ef!important}
+#standardCalendar .overview-subject{color:#f4f5f8!important}
+#standardCalendar .overview-student{color:#c3c8d0!important}
+#standardCalendar .overview-remove{background:#443139!important;border-color:#93636d!important;color:#f8dce1!important}
+#lessonHover,#dropPreview{background:#252932!important;color:#f2f3f7!important;border-color:#667b85!important}
+#lessonHover *,#dropPreview *{color:inherit}
+#bubbleConnector{stroke:#93b7be!important}
+#standardCalendar .overview-day.overview-drop-target{background:#222d32!important;outline-color:#92b6bc!important}
+@media(max-width:650px){#standardCalendar .overview-day{grid-template-columns:72px minmax(0,1fr)!important}}
+</style><style id="v21-column-overview">
+/* Seven day columns; hourly spacing retained without visible hour dividers. */
+#standardCalendar.weekgrid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:0!important;padding:0 10px 12px!important;overflow-x:auto!important;min-width:0!important}
+#standardCalendar .overview-day{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;min-height:0!important;padding:0 4px!important;border:0!important;background:transparent!important}
+#standardCalendar .overview-day-name{height:54px;min-height:54px;text-align:center;padding:11px 2px 5px;color:#e1e3e9!important;font-size:12px!important}
+#standardCalendar .overview-day-name span{font-size:11px!important}
+#standardCalendar .overview-track{display:block!important;position:relative!important;flex:none!important;height:731px!important;min-height:731px!important;overflow:visible!important;padding:0!important;background:transparent!important;border:0!important}
+#standardCalendar .overview-lesson{position:absolute!important;left:1px!important;right:1px!important;top:auto;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:2px!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:6px 23px 5px 7px!important;overflow:hidden!important;border-radius:8px!important;font-size:11px!important}
+#standardCalendar .overview-time{font-size:10px!important;white-space:normal!important;line-height:1.2!important}
+#standardCalendar .overview-subject{font-size:11px!important;line-height:1.2!important}
+#standardCalendar .overview-student{font-size:10px!important;line-height:1.2!important}
+#standardCalendar .overview-remove{width:19px!important;height:19px!important;font-size:13px!important;top:4px!important;right:3px!important}
+#standardCalendar .overview-lesson:not(.overview-extra),#page-history .tc-event:not(.extra):not(.overlap){background:#29383b!important;border-color:#5a777a!important;border-left-color:#8fb6b7!important}
+#standardCalendar .overview-extra,#page-history .tc-event.extra{background:#393044!important;border-color:#79658f!important;border-left-color:#b4a0cf!important}
+#standardCalendar .overview-day.overview-drop-target{background:rgba(143,182,183,.06)!important;outline:1px dashed #8fb6b7!important}
+@media(max-width:850px){#standardCalendar.weekgrid{min-width:980px!important}}
+</style>
+<style id="v22-contrast-fix">
+/* Accessibility-only refinement: preserve layout and behaviour. */
+:root{background:#000000!important;color:#ffffff!important;color-scheme:dark}
+html,body{background:#000000!important;color:#ffffff!important}
+.panel,.stat,.status-tile{background:#101115!important;border-color:#343840!important}
+#page-history .time-calendar,#page-history .tc-grid{background:#0c0d11!important}
+#page-history .tc-cell,#page-history .tc-cell:nth-child(even){background:#111318!important;border-color:#292d34!important}
+#page-history .tc-head{background:#1c2028!important;color:#f5f6fa!important;border-color:#343840!important}
+#page-history .tc-time{background:#0b0c10!important;color:#e2e5ee!important;border-color:#30343c!important}
+#page-history .tc-event,#standardCalendar .overview-lesson{color:#fff!important}
+/* Match recurring and impromptu palette across both calendars. */
+#standardCalendar .overview-lesson:not(.overview-extra),#page-history .tc-event:not(.extra):not(.overlap){background:#243a45!important;border:1px solid #679fb3!important;border-left:4px solid #83c5dc!important;color:#ffffff!important}
+#standardCalendar .overview-extra,#page-history .tc-event.extra{background:#483047!important;border:1px solid #bb83b4!important;border-left:4px solid #e7a6d9!important;color:#ffffff!important}
+#page-history .tc-event.overlap{background:#4a3827!important;border-color:#e1ac6b!important;color:#fff!important}
+#standardCalendar .overview-time,#standardCalendar .overview-subject,#standardCalendar .overview-student,#page-history .tc-event strong,#page-history .tc-event .event-subject,#page-history .tc-event .event-student,#page-history .tc-event .tc-meta{color:#ffffff!important;opacity:1!important}
+#standardCalendar .overview-lesson{min-height:0!important;overflow:hidden!important}
+#standardCalendar .overview-time{font-size:10px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#standardCalendar .overview-subject{font-size:11px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#standardCalendar .overview-student{font-size:10px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+/* Floating detail card: explicit contrast for every child and divider. */
+#lessonHover,#dropPreview{background:#20232b!important;color:#ffffff!important;border:1px solid #a2a8b6!important;box-shadow:0 16px 44px #000e!important;opacity:0}
+#lessonHover.show,#dropPreview.show{opacity:1!important}
+#lessonHover .tip-row{border-top:1px solid #5b606d!important}
+#lessonHover .tip-label{color:#c7d0e2!important;font-weight:750!important}
+#lessonHover .tip-value{color:#ffffff!important;font-weight:600!important}
+#lessonHover .tip-heading,#dropPreview strong{color:#ffffff!important}
+#dropPreview .preview-sub{color:#d6d9e2!important}
+#bubbleConnector{stroke:#e2adcf!important}
+/* Inputs and actions must remain legible. */
+.cell,.field input,.field select,select,input{background:#1c2028!important;color:#ffffff!important;border-color:#656c7a!important}
+.cell::placeholder,input::placeholder{color:#b9c0cd!important;opacity:1!important}
+.btn,.btn.primary,.btn.good{background:#304753!important;color:#ffffff!important;border-color:#7795a7!important}
+.btn:hover,.btn.primary:hover,.btn.good:hover{background:#405f6c!important}
+.btn.danger{background:#49313b!important;border-color:#b27a8f!important;color:#ffffff!important}
+.tabs,.editor-subtabs{background:#111318!important}
+.tab.active,.editor-subtab.active{background:#3b4c5b!important;color:#ffffff!important}
+#page-lessons .toolbar{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:wrap!important}
+#page-lessons .toolbar .cell{min-width:220px!important}
+#page-lessons .toolbar .btn{white-space:nowrap!important}
+@media(max-width:600px){#page-lessons .toolbar{justify-content:stretch!important}#page-lessons .toolbar>*{flex:1 1 100%!important}}
+#standardCalendar .overview-day-name{color:#ffffff!important}
+#standardCalendar .overview-day-name span{color:#cbd0da!important}
+#standardCalendar .overview-remove{color:#ffffff!important;background:#51333f!important;border-color:#c28ca0!important}
+#standardCalendar .overview-track{background:transparent!important}
+</style>
+<style id="v23-nus-timetable">
+/* NUS-inspired timetable geometry. Keep the approved palette and all other UI unchanged. */
+#standardCalendar.weekgrid{grid-template-columns:52px repeat(7,minmax(0,1fr))!important;padding:0 10px 12px 0!important;gap:0!important;}
+#standardCalendar .overview-axis{position:relative;min-width:0;border-right:1px solid #30333b;pointer-events:none;}
+#standardCalendar .overview-axis-head{height:54px;}
+#standardCalendar .overview-axis-track{position:relative;height:731px;}
+#standardCalendar .overview-axis-hour{position:absolute;right:7px;transform:translateY(-50%);font-size:10px;line-height:1;color:#aeb6c5;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#standardCalendar .overview-axis-hour:first-child{transform:translateY(0)}
+#standardCalendar .overview-axis-hour:last-child{transform:translateY(-100%)}
+#standardCalendar .overview-day{border-right:1px solid #252830!important;padding:0 2px!important;}
+#standardCalendar .overview-day-name{height:54px!important;min-height:54px!important;padding:12px 1px 5px!important;font-size:11px!important;}
+#standardCalendar .overview-track{height:731px!important;min-height:731px!important;background:#0a0a0c!important;}
+#standardCalendar .overview-lesson{border-radius:4px!important;padding:3px 22px 2px 5px!important;gap:0!important;box-shadow:none!important;}
+#standardCalendar .overview-time{font-size:9px!important;line-height:1.15!important;}
+#standardCalendar .overview-subject{font-size:10px!important;line-height:1.15!important;}
+#standardCalendar .overview-student{font-size:9px!important;line-height:1.15!important;}
+#standardCalendar .overview-remove{width:15px!important;height:15px!important;font-size:11px!important;top:2px!important;right:2px!important;}
+/* No horizontal hour lines; only column separators remain. */
+@media(max-width:850px){#standardCalendar.weekgrid{min-width:1030px!important}}
+</style><style id="v25-calendar-alignment">
+/* Overview and History use the same time-grid visual language, but retain separate datasets. */
+#standardCalendar.weekgrid{grid-template-columns:48px repeat(7,minmax(0,1fr))!important;padding:10px 14px 20px!important;gap:0!important;overflow-x:auto!important}
+#standardCalendar .overview-axis-head,#standardCalendar .overview-day-name{height:34px!important;min-height:34px!important;padding:6px 2px!important;background:#1c2028!important;color:#f5f6fa!important;border-bottom:1px solid #343840!important;font-size:11px!important;text-align:center!important}
+#standardCalendar .overview-axis-track,#standardCalendar .overview-track{height:532px!important;min-height:532px!important;background:#111318!important}
+#standardCalendar .overview-axis{background:#0b0c10!important;border-right:1px solid #30343c!important}
+#standardCalendar .overview-axis-hour{font-size:10px!important;color:#e2e5ee!important;right:4px!important}
+#standardCalendar .overview-day{padding:0!important;border-right:1px solid #292d34!important;min-width:0!important;background:#111318!important}
+#standardCalendar .overview-lesson{border-radius:7px!important;padding:4px 19px 3px 5px!important;box-shadow:none!important;overflow:hidden!important;min-height:0!important}
+#standardCalendar .overview-time,#standardCalendar .overview-subject,#standardCalendar .overview-student{color:#fff!important;opacity:1!important;line-height:1.2!important}
+#standardCalendar .overview-time{font-size:10px!important}
+#standardCalendar .overview-subject{font-size:10px!important;font-weight:750!important}
+#standardCalendar .overview-student{font-size:9px!important}
+#standardCalendar .overview-remove{top:2px!important;right:2px!important}
+#page-history .tc-head{background:#1c2028!important}
+#page-history .tc-time,#page-history .tc-cell{border-top-color:#292d34!important}
+#page-history .tc-cell{background:#111318!important}
+@media(max-width:850px){#standardCalendar.weekgrid{min-width:800px!important}}
+</style><style id="v26-shared-calendar-design">
+/* Both calendars use exactly the same palette, time-axis geometry and typography. */
+#standardCalendar.weekgrid{grid-template-columns:52px repeat(7,minmax(0,1fr))!important;min-width:980px!important;padding:0 10px 12px 0!important;}
+#standardCalendar .overview-axis-head,#standardCalendar .overview-day-name,
+#page-history .tc-head{height:54px!important;min-height:54px!important;box-sizing:border-box!important;background:#1c2028!important;color:#f5f6fa!important;border-bottom:1px solid #343840!important;font:700 11px/1.35 system-ui,sans-serif!important;text-align:center!important;padding:12px 2px 5px!important;}
+#standardCalendar .overview-axis-track,#standardCalendar .overview-track{height:812px!important;min-height:812px!important;box-sizing:border-box!important;background:#111318!important;}
+#standardCalendar .overview-axis,#page-history .tc-time{background:#0b0c10!important;color:#e2e5ee!important;}
+#standardCalendar .overview-axis-hour{font-size:10px!important;color:#e2e5ee!important;}
+#standardCalendar .overview-day{border-right:1px solid #292d34!important;background:#111318!important;padding:0!important;}
+#page-history .time-calendar{padding:0 10px 12px 0!important;overflow-x:auto!important;background:#000!important;}
+#page-history .tc-grid{grid-template-columns:52px repeat(7,minmax(0,1fr))!important;min-width:980px!important;background:#111318!important;}
+#page-history .tc-time,#page-history .tc-cell{height:58px!important;box-sizing:border-box!important;border-top:0!important;border-bottom:0!important;border-right:1px solid #292d34!important;background:#111318!important;}
+#page-history .tc-time{font:500 10px/1.2 system-ui,sans-serif!important;padding:4px 3px!important;}
+#page-history .tc-event,#standardCalendar .overview-lesson{box-sizing:border-box!important;border-radius:7px!important;box-shadow:none!important;padding:4px 19px 3px 5px!important;font:500 10px/1.2 system-ui,sans-serif!important;color:#fff!important;overflow:hidden!important;}
+#page-history .tc-event strong,#standardCalendar .overview-time{font-size:10px!important;line-height:1.2!important;font-weight:700!important;color:#fff!important;}
+#page-history .tc-event .event-subject,#standardCalendar .overview-subject{font-size:10px!important;line-height:1.2!important;font-weight:750!important;color:#fff!important;}
+#page-history .tc-event .event-student,#standardCalendar .overview-student{font-size:9px!important;line-height:1.2!important;color:#fff!important;}
+#page-history .tc-event:not(.extra):not(.overlap),#standardCalendar .overview-lesson:not(.overview-extra){background:#243a45!important;border:1px solid #679fb3!important;border-left:4px solid #83c5dc!important;}
+#page-history .tc-event.extra,#standardCalendar .overview-extra{background:#483047!important;border:1px solid #bb83b4!important;border-left:4px solid #e7a6d9!important;}
+#page-history .tc-event.overlap{outline:2px solid #ffb6a5!important;outline-offset:-2px!important;}
+#page-history .tc-event.cancelled{opacity:.45!important;}
+/* Keep the day columns visible but remove horizontal hourly rules in both views. */
+#page-history .tc-cell.drop-target{background:#293b44!important;outline:1px dashed #83c5dc!important;}
+@media(max-width:850px){#page-history .time-calendar{overflow-x:auto!important}}
+</style><style id="cloud-style">#authGate{position:fixed;inset:0;z-index:999999;background:#08090cf5;display:grid;place-items:center;padding:18px}#authGate[hidden]{display:none!important}#authForm{display:grid;gap:13px;width:min(420px,100%);padding:28px;background:#17191e;border:1px solid #4b505c;border-radius:20px}#authForm label{display:grid;gap:6px}#authForm input{padding:12px;border-radius:9px;background:#1c2028;color:white;border:1px solid #656c7a}#authError{color:#ffb6b6;font-size:13px}#signOut{padding:8px 10px!important;font-size:12px!important}#syncStatus{max-width:240px;overflow-wrap:anywhere}@media(max-width:600px){#standardCalendar.weekgrid,#page-history .tc-grid{min-width:980px!important}#standardCalendar{overflow-x:auto} .shell{padding:12px!important}.tabs .tab{font-size:11px!important}}</style></head><body><div id="authGate" role="dialog" aria-modal="true" aria-label="Tuition tracker sign in"><form id="authForm"><h2>Tuition Tracker</h2><p>Sign in to load your synced lessons.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="authError" role="alert"></div></form></div><main class="shell"><header><div><div class="eyebrow">V27</div><h1>Tuition Tracker</h1></div><div class="actions"><span id="syncStatus" role="status" style="font-size:12px;color:#b5d8d6">Sign in required</span><button class="btn" id="signOut" type="button">Sign out</button><button class="btn undo-btn" id="undoBtn" type="button" disabled title="Undo last change (Ctrl+Z)">↶ Undo</button><button class="btn" id="export">Export backup</button><button class="btn" id="import">Import backup</button><button class="btn" id="csv">Export CSV</button><input accept="application/json" hidden="" id="file" type="file"/></div></header><div class="live-status"><div class="status-tile"><span class="status-label">CURRENT DATE &amp; TIME</span><div class="clock-line"><span class="header-symbol" aria-hidden="true">📅</span><div aria-live="off" class="live-clock" id="liveClock"></div></div></div><div class="status-tile"><div class="clock-line"><span class="header-symbol" aria-hidden="true">📚</span><div class="next-lesson" id="nextLesson">Checking upcoming lessons…</div></div></div></div>
+<nav aria-label="Tracker sections" class="tabs"><button class="tab active" data-tab="dashboard">◫ Overview</button><button class="tab" data-tab="history">▦ Weekly history</button><button class="tab" data-tab="lessons">✎ Manage Lessons</button></nav>
+<div class="tabpage active" id="page-dashboard"><div class="overviewOnly">
+<section class="panel calendarPanel"><div class="head"><div><h2>WEEKLY TIMETABLE</h2></div></div><div class="warning-area" id="regularWarnings"></div><div class="weekgrid" id="standardCalendar"></div></section>
+</div></div><div class="tabpage" id="page-lessons"><div aria-label="Lesson type" class="editor-subtabs" role="tablist"><button aria-selected="true" class="editor-subtab active" data-editor-tab="regular" type="button">Regular Lessons</button><button aria-selected="false" class="editor-subtab" data-editor-tab="impromptu" type="button">Impromptu Lessons</button></div><div class="editor-pane active" id="editor-regular"><section class="panel regularPanel"><div class="head"><div><h2>Regular Lessons <span class="pill" id="count"></span></h2></div><div class="toolbar"><input aria-label="Search students" class="cell" id="search" placeholder="Search students or subjects"/><button class="btn primary" id="add">+ Add regular lesson</button></div></div><div class="scroll"><table><thead><tr><th>Student</th><th>Subject(s)</th><th>Rate type</th><th>Rate S$</th><th>Hours / week</th><th>Day</th><th>Start</th><th>End</th><th>Weekly earnings</th><th></th></tr></thead><tbody id="regularBody"></tbody></table></div></section></div><div class="editor-pane" id="editor-impromptu"><section class="panel"><div class="head"><div><h2>Impromptu / one-off lessons</h2></div></div><form id="extraForm"><div class="formgrid"><div class="field"><label for="extraStudent">Student / description</label><input id="extraStudent" placeholder="e.g. Advait — revision" required=""/></div><div class="field"><label for="extraDate">Lesson date</label><input id="extraDate" required="" type="date"/></div><div class="field"><label for="extraStart">Start time</label><input id="extraStart" type="time"/></div><div class="field"><label for="extraHours">Hours</label><input id="extraHours" min="0.25" required="" step="0.25" type="number" value="1.5"/></div><div class="field"><label for="extraRate">Rate S$/hr</label><input id="extraRate" min="0" required="" step="0.5" type="number" value="40"/></div><div class="field"><label for="extraStatus">Status</label><select id="extraStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div></div><div class="formfoot"><button class="btn good" type="submit">+ Add impromptu lesson</button></div></form><div class="scroll"><table class="compact"><thead><tr><th>Date</th><th>Student / description</th><th>Time</th><th>Hours</th><th>Rate</th><th>Status</th><th>Earnings</th><th></th></tr></thead><tbody id="extraBody"></tbody></table></div></section><section class="stats extraStats"><div class="stat"><small>Selected week’s extra lesson hours</small><strong id="extraHoursStat"></strong></div><div class="stat green"><small>Selected week’s total planned hours</small><strong id="totalHours"></strong></div></section></div></div><div class="tabpage" id="page-history"><section class="panel"><div class="head"><div><h2>Week-by-week timetable &amp; history</h2></div></div><div class="nav"><button class="btn" id="prev">← Previous week</button><strong id="weekLabel"></strong><div class="toolbar"><button class="btn" id="today">This week</button><button class="btn" id="next">Next week →</button></div></div><div class="caltools"><div id="conflictSummary" role="status"></div><div id="calendarZoom"><button id="toggleZoom" type="button">Expand calendar</button></div></div><div class="time-calendar" id="timeCalendar"></div><div class="weekgrid" id="actualCalendar" style="display:none!important"></div><div class="history-edit-hint">Click a lesson in the calendar to edit its date, time or status.</div><table hidden=""><tbody id="weekBody"></tbody></table><div class="weekSummary"><span id="weekHours"></span><span id="weekMoney"></span><span id="completedHours"></span><span id="completedMoney"></span></div></section>
+</div><section class="bottom-metrics" aria-label="Earnings and hours"><h2>Weekly summary</h2><section class="stats" id="topStats"><div class="stat green"><small>Regular weekly earnings</small><strong id="weeklyEarn"></strong></div><div class="stat"><small>Regular weekly teaching hours</small><strong id="weeklyHours"></strong></div><div class="stat"><small>Selected week's scheduled earnings</small><strong id="selectedEarn"></strong></div><div class="stat"><small>Selected week's completed earnings</small><strong id="actualEarn"></strong></div></section><section class="stats projections"><div class="stat"><small>Regular 4-week projection</small><strong id="month"></strong></div><div class="stat"><small>Regular 52-week projection</small><strong id="year"></strong></div></section></section><div class="actions"><button class="btn danger" id="reset">Restore original records</button><span class="foot">Cloud sync enabled · Export a backup regularly.</span></div><dialog class="lesson-dialog" id="lessonDialog"><form id="lessonEditForm"><h2>Edit this week's lesson</h2><div id="lessonEditName"></div><label>Date<input id="editDate" required="" type="date"/></label><label>Start<input id="editStart" required="" type="time"/></label><label>End<input id="editEnd" required="" type="time"/></label><label>Status<select id="editStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><div class="dialog-actions"><button class="btn" id="cancelEdit" type="button">Cancel</button><button class="btn primary" type="submit">Save changes</button></div></form></dialog></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>
+const initial=[];
+const EMBEDDED_BACKUP={regular:[],extras:[],weeks:{}};const KEY='tuition_tracker_v20_records',OLD='tuition_tracker_v6_records';const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=n=>Number(n)||0;const money=n=>'S$'+num(n).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});const income=r=>r.type==='fixed'?num(r.rate):num(r.rate)*num(r.hours);const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const fromIso=s=>new Date(s+'T12:00:00');const plusDays=(s,n)=>{let d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)};const monday=s=>{let d=fromIso(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};const fmt=s=>s?new Date('2000-01-01T'+s+':00').toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'Time TBC';const dayIndex=d=>days.indexOf(d)<0?7:days.indexOf(d);const ordered=arr=>arr.slice().sort((a,b)=>dayIndex(a.day)-dayIndex(b.day)||(a.start||'99:99').localeCompare(b.start||'99:99')||String(a.student).localeCompare(String(b.student)));
+const fresh=()=>({regular:structuredClone(initial),extras:[],weeks:{}});let data;try{data=JSON.parse(localStorage.getItem(KEY));if(!data){data=structuredClone(EMBEDDED_BACKUP)}}catch{data=fresh()};if(!Array.isArray(data.regular)||!Array.isArray(data.extras))data=fresh();if(!data.weeks||typeof data.weeks!=='object')data.weeks={};const fixNames={'Aatif':'Aadit','Aadit':'Aadit','Sharvan':'Sharvind','Trisha':'Tricia','Aaran':'Aarin'};data.regular.forEach(r=>{if(fixNames[r.student])r.student=fixNames[r.student];if(r.id===1&&r.student==='Aadit')r.student='Aadit';if(r.id===2||r.id===3){if(r.student==='Advet')r.student='Advait'}});let currentWeek=monday(iso(new Date()));let lastCalendarWeek=currentWeek;let followingCurrentWeek=true;
+const undoStack=[];let lastSaved=localStorage.getItem(KEY)||JSON.stringify(data);let restoringUndo=false;
+function save(){
+ const next=JSON.stringify(data);
+ const previousSaved=lastSaved;
+ if(!restoringUndo && next!==lastSaved){undoStack.push(lastSaved);if(undoStack.length>40)undoStack.shift();}
+ localStorage.setItem(KEY,next);lastSaved=next;
+ if(typeof window.queueCloudSave==='function' && next!==previousSaved) window.queueCloudSave(next);
+ if(document.getElementById('undoBtn'))document.getElementById('undoBtn').disabled=!undoStack.length;
+}
+save();
+function undoLastChange(){
+ if(!undoStack.length)return;
+ try{const prior=undoStack.pop();const restored=JSON.parse(prior);
+ if(!Array.isArray(restored.regular)||!Array.isArray(restored.extras))throw Error('Invalid undo state');
+ restoringUndo=true;data=restored;save();restoringUndo=false;
+ render();if(typeof updateLiveStatus==='function')updateLiveStatus();
+ }catch(err){restoringUndo=false;alert('Could not undo: '+err.message)}
+}
+document.addEventListener('keydown',ev=>{
+ if((ev.ctrlKey||ev.metaKey)&&!ev.shiftKey&&ev.key.toLowerCase()==='z'){
+  const el=ev.target; if(el&& (el.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(el.tagName)))return;
+  ev.preventDefault();undoLastChange();
+ }
+});function input(r,key,type='text',cl=''){return `<input class="cell ${cl}" data-id="${r.id}" data-field="${key}" type="${type}" ${type==='number'?'min="0" step="0.25"':''} value="${esc(r[key])}">`}function select(r,key,opts){return `<select class="cell" data-id="${r.id}" data-field="${key}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${r[key]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`}
+function renderRegular(){const q=$('search').value.toLowerCase();$('count').textContent=data.regular.length+' entries';$('regularBody').innerHTML=ordered(data.regular).filter(r=>(r.student+' '+r.subject).toLowerCase().includes(q)).map(r=>`<tr><td>${input(r,'student','text','student')}</td><td>${input(r,'subject','text','subject')}</td><td>${select(r,'type',[['hourly','Hourly'],['fixed','Fixed weekly']])}</td><td>${input(r,'rate','number','small')}</td><td>${input(r,'hours','number','small')}</td><td>${select(r,'day',[['','Unscheduled'],...days.map(d=>[d,d])])}</td><td>${input(r,'start','time','time')}</td><td>${input(r,'end','time','time')}</td><td class="money">${money(income(r))}${r.review?'<div class="mini alert">⚠ Check old timing</div>':''}</td><td><button class="remove" data-remove="${r.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="10">No matches</td></tr>'}
+function calendar(container,entries){$(container).innerHTML=days.map((day,i)=>{let rows=entries.filter(e=>e.day===day).sort((a,b)=>(a.start||'99:99').localeCompare(b.start||'99:99'));return `<div class="day"><h3>${day.toUpperCase()}</h3><div class="lesson-strip">${rows.length?rows.map(e=>`<div class="event ${e.kind==='extra'?'extra':''} ${e.status==='cancelled'?'cancel':''}"><strong>${esc(fmt(e.start))}${e.end?' – '+esc(fmt(e.end)):''}</strong><span class="event-subject">${esc(e.subject||'')}</span><span class="event-student">${esc(e.student)}</span>${e.kind==='extra'?'<span>One-off</span>':''}</div>`).join(''):'<span class="mini">No lessons</span>'}</div></div>`}).join('')}
+// Cancel directly from Overview. Mark the occurrence cancelled, never delete the recurring lesson.
+function cancelOverviewLesson(button){
+ const card=button.closest('[data-lesson-uid]');
+ if(!card)return;
+ const uid=card.getAttribute('data-lesson-uid');
+ const weekKey=monday(iso(new Date()));
+ const record=ensureWeek(weekKey).find(item=>String(item.uid)===String(uid));
+ if(!record){alert('This lesson could not be found in the current week.');return;}
+ if(record.status==='cancelled')return;
+ if(!window.confirm('Cancel this lesson for this week only?'))return;
+ record.status='cancelled';
+ save();
+ hideHover();
+ if(typeof connectorSvg!=='undefined'&&connectorSvg)connectorSvg.style.display='none';
+ render();
+}
+const overviewCalendar=document.getElementById('standardCalendar');
+overviewCalendar.addEventListener('click',function(ev){
+ const button=ev.target.closest('.overview-remove');
+ if(!button||!overviewCalendar.contains(button))return;
+ ev.preventDefault();ev.stopPropagation();
+ cancelOverviewLesson(button);
+});
+function renderStandard(){
+ // Overview always shows the current calendar week, not the week being browsed in History.
+ const key=monday(iso(new Date()));
+ const base=ensureWeek(key);
+ const extras=data.extras.filter(e=>monday(e.date)===key).map(e=>({...e,kind:'extra',subject:e.subject||'Impromptu',end:e.end||'',status:e.status||'planned'}));
+ const all=[...base,...extras].filter(e=>e.status!=='cancelled').map(e=>({...e,day:days[(fromIso(e.date).getDay()+6)%7]}));
+ const root=$('standardCalendar');
+ root.innerHTML=days.map((day,i)=>{
+   const list=all.filter(e=>e.day===day).sort((x,y)=>(x.start||'99:99').localeCompare(y.start||'99:99'));
+   const slotHeight=58, startHour=10, totalHeight=14*slotHeight;
+   const cards=list.map((e,j)=>{
+     const start=minuteOf(e.start);
+     const end=minuteOf(e.end)??(start===null?null:start+num(e.hours)*60);
+     const top=start===null?totalHeight-62:Math.max(0,Math.min(totalHeight-24,(start-startHour*60)/60*slotHeight));
+     const duration=end!==null&&start!==null?Math.max(35,(end-start)/60*slotHeight):55;
+     const label=e.kind==='extra'?'Impromptu':'Regular';
+     const time=e.start?(fmt(e.start)+' – '+(e.end?fmt(e.end):fmtMinutes(end))):'Time TBC';
+     return `<div class="overview-lesson ${e.kind==='extra'?'overview-extra':''} ${e.status==='cancelled'?'overview-cancelled':''}" tabindex="0" data-idx="${i}-${j}" data-lesson-uid="${esc(e.uid)}" style="top:${top}px;height:${duration}px" aria-label="${esc(time+' '+(e.subject||label)+' '+e.student)}"><span class="overview-time">${esc(time)}</span><span class="overview-subject">${esc(e.subject||label)}</span><span class="overview-student">${esc(e.student)}</span>${e.kind==='regular'?'<button type="button" class="overview-remove" title="Cancel this week only" aria-label="Cancel this week only">×</button>':''}</div>`;
+   }).join('');
+   return `<div class="overview-day"><div class="overview-day-name">${day.toUpperCase()} <span>${shortDate(plusDays(key,i))}</span></div><div class="overview-track">${cards}</div></div>`;
+ }).join('');
+ // Add a fixed hour axis without changing the seven day columns or lesson coordinates.
+ root.insertAdjacentHTML('afterbegin', '<div class="overview-axis"><div class="overview-axis-head"></div><div class="overview-axis-track">'+Array.from({length:15},(_,i)=>'<span class="overview-axis-hour" style="top:'+(i*58)+'px">'+String(i+10).padStart(2,'0')+':00</span>').join('')+'</div></div>');
+ days.forEach((day,i)=>{
+   const list=all.filter(e=>e.day===day).sort((x,y)=>(x.start||'99:99').localeCompare(y.start||'99:99'));
+   const row=root.querySelectorAll('.overview-day')[i];
+   const track=row.querySelector('.overview-track');
+   row.dataset.dropDate=plusDays(key,i);
+   row.querySelectorAll('.overview-lesson').forEach((card,j)=>{
+     const e=list[j];
+     card.addEventListener('mouseenter',()=>showHover(card,e));
+     card.addEventListener('mouseleave',()=>{hideHover();connectorSvg.style.display='none'});
+     card.addEventListener('focus',()=>showHover(card,e));
+     card.addEventListener('blur',()=>{hideHover();connectorSvg.style.display='none'});
+     // Cancellation is handled by one delegated click listener on the timetable.
+     // This survives re-renders and avoids stale card event closures.
+     const removeBtn=card.querySelector('.overview-remove');
+     if(removeBtn){
+       removeBtn.draggable=false;
+       removeBtn.addEventListener('pointerdown',ev=>{ev.stopPropagation();});
+       removeBtn.addEventListener('mousedown',ev=>{ev.stopPropagation();});
+       removeBtn.addEventListener('dragstart',ev=>{ev.preventDefault();ev.stopPropagation();});
+     }
+     if(e.kind==='extra')return; // One-off lessons are deliberately not draggable.
+     card.draggable=true;
+     card.classList.add('overview-movable');
+     card.setAttribute('aria-label',(card.getAttribute('aria-label')||'')+'; drag to reschedule this week');
+     card.addEventListener('dragstart',ev=>{
+       hideHover();connectorSvg.style.display='none';
+       dragRecord=e;ev.dataTransfer.setData('text/plain',e.uid);
+       ev.dataTransfer.effectAllowed='move';card.classList.add('dragging');
+     });
+     card.addEventListener('dragend',()=>{
+       card.classList.remove('dragging');dragRecord=null;
+       hidePreview();connectorSvg.style.display='none';
+       root.querySelectorAll('.overview-drop-target').forEach(x=>x.classList.remove('overview-drop-target'));
+     });
+   });
+   row.addEventListener('dragover',ev=>{
+     if(!dragRecord||dragRecord.kind==='extra')return;
+     ev.preventDefault();ev.dataTransfer.dropEffect='move';
+     root.querySelectorAll('.overview-drop-target').forEach(x=>{if(x!==row)x.classList.remove('overview-drop-target')});
+     row.classList.add('overview-drop-target');
+     const proposal=overviewDropProposal(row,ev);
+     if(proposal)showOverviewDropPreview(row,proposal);
+   });
+   row.addEventListener('dragleave',ev=>{
+     if(!row.contains(ev.relatedTarget))row.classList.remove('overview-drop-target');
+   });
+   row.addEventListener('drop',ev=>{
+     if(!dragRecord||dragRecord.kind==='extra')return;
+     ev.preventDefault();row.classList.remove('overview-drop-target');
+     const proposal=overviewDropProposal(row,ev);
+     const uid=ev.dataTransfer.getData('text/plain');
+     const record=ensureWeek(key).find(x=>x.uid===uid);
+     hidePreview();connectorSvg.style.display='none';
+     if(!record||!proposal)return;
+     if(!proposal.valid){alert('This lesson would extend past midnight.');return}
+     record.date=proposal.date;record.start=proposal.start;record.end=proposal.end;
+     dragRecord=null;save();renderWeek();renderExtras();
+   });
+ });
+}
+// V15: Overview drag-and-drop operates on dated current-week snapshots only.
+// The destination preview and saved record use the same proposal object.
+function overviewDropProposal(row,ev){
+ if(!dragRecord||dragRecord.kind==='extra')return null;
+ const track=row.querySelector('.overview-track');
+ const rect=track.getBoundingClientRect();
+ const old=lessonRange(dragRecord);
+ const duration=old?old.b-old.a:Math.max(15,num(dragRecord.hours)*60);
+ // Vertical overview time ruler: use Y position, snapped to 15-minute intervals.
+ const startMinute=600,endMinute=1440;
+ const relative=Math.max(0,Math.min(1,(ev.clientY-rect.top)/Math.max(1,rect.height)));
+ const minute=Math.round((startMinute+relative*(endMinute-startMinute))/15)*15;
+ return {rec:dragRecord,date:row.dataset.dropDate,start:hhmm(minute),end:hhmm(Math.min(1440,minute+duration)),valid:minute+duration<=1440};
+}
+function showOverviewDropPreview(row,p){
+ hideHover();
+ const r=row.getBoundingClientRect();
+ preview.innerHTML='<strong>'+esc(p.rec.subject||p.rec.student)+'</strong><div>'+esc(displayDate(p.date))+' · '+esc(fmt(p.start))+' – '+esc(fmt(p.end))+'</div><div class="preview-sub">'+esc(p.rec.student)+' · '+(p.valid?'Release to move':'Outside valid hours')+'</div>';
+ preview.style.display='block';preview.classList.add('show');
+ positionBubble(preview,r,r.top);
+}
+function fmtMinutes(m){if(m===null||m===undefined)return 'Time TBC';return fmt(pad(Math.floor(m/60)%24)+':'+pad(m%60))}
+function ensureWeek(key){
+ // Reconcile newly added recurring lessons into an already-created weekly snapshot.
+ // Existing entries, including moved/cancelled lessons, are never overwritten.
+ let changed=false;
+ if(!data.weeks[key]){data.weeks[key]=[];changed=true;}
+ const snapshot=data.weeks[key];
+ const currentMonday=monday(iso(new Date()));
+ if(key>=currentMonday){
+   const existing=new Set(snapshot.filter(e=>e.kind==='regular').map(e=>String(e.regularId)));
+   for(const r of data.regular){
+     if(!r.day||existing.has(String(r.id)))continue;
+     snapshot.push({uid:'r-'+r.id,regularId:r.id,date:plusDays(key,dayIndex(r.day)),student:r.student,subject:r.subject,start:r.start,end:r.end,hours:num(r.hours),rate:num(r.rate),type:r.type,status:'planned',kind:'regular'});
+     existing.add(String(r.id));changed=true;
+   }
+ }
+ if(changed)save();
+ return snapshot;
+}
+function weekEntries(){let regular=ensureWeek(currentWeek);let extras=data.extras.filter(e=>monday(e.date)===currentWeek).map(e=>({...e,uid:'e-'+e.id,kind:'extra',subject:'Impromptu',type:'hourly'}));return [...regular,...extras].map(e=>({...e,day:days[(fromIso(e.date).getDay()+6)%7]})).sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'99:99').localeCompare(b.start||'99:99'))}
+function findWeekRecord(uid){
+ if(uid.startsWith('e-'))return data.extras.find(x=>String(x.id)===uid.slice(2));
+ return ensureWeek(currentWeek).find(x=>x.uid===uid);
+}
+function moveLesson(uid,newDate){
+ const r=findWeekRecord(uid);if(!r)return;
+ if(monday(newDate)!==currentWeek){alert('Choose a date within the selected week.');return;}
+ r.date=newDate;save();renderWeek();renderExtras();
+}
+function renderWeek(){
+ renderStandard();
+ let end=plusDays(currentWeek,6);$('weekLabel').textContent=`${displayDate(currentWeek)} – ${displayDate(end)}`; const todayISO=iso(new Date());
+ let rows=weekEntries();calendar('actualCalendar',rows);
+ // Add drag handles and day drop zones without changing the standard timetable.
+ const cards=$('actualCalendar').querySelectorAll('.event');
+ days.forEach((day,i)=>{
+  const cell=$('actualCalendar').children[i];cell.dataset.dropDate=plusDays(currentWeek,i);if(cell.dataset.dropDate===todayISO){cell.classList.add('is-today');cell.setAttribute('aria-current','date')}
+  cell.addEventListener('dragover',ev=>{ev.preventDefault();cell.classList.add('drop-target');showPreview(cell,ev)});
+  cell.addEventListener('dragleave',()=>cell.classList.remove('drop-target'));
+  cell.addEventListener('drop',ev=>{ev.preventDefault();cell.classList.remove('drop-target');const uid=ev.dataTransfer.getData('text/plain');if(uid)moveLesson(uid,cell.dataset.dropDate)});
+  const dayRows=rows.filter(r=>r.day===day).sort((a,b)=>(a.start||'99:99').localeCompare(b.start||'99:99'));
+  cell.querySelectorAll('.event').forEach((card,j)=>{
+   const record=dayRows[j];if(!record)return;
+   card.draggable=true;card.dataset.uid=record.uid;card.title='Drag to reschedule this week only';
+   card.addEventListener('dragstart',ev=>{ev.dataTransfer.setData('text/plain',record.uid);ev.dataTransfer.effectAllowed='move';card.classList.add('dragging')});
+   card.addEventListener('dragend',()=>card.classList.remove('dragging'));
+  });
+ });
+ $('weekBody').innerHTML=rows.map(e=>`<tr><td><input class="cell" type="date" data-week-edit="date" data-uid="${esc(e.uid)}" value="${esc(e.date)}" min="${currentWeek}" max="${end}"></td><td><input class="cell" type="time" data-week-edit="start" data-uid="${esc(e.uid)}" value="${esc(e.start||'')}"></td><td><input class="cell" type="time" data-week-edit="end" data-uid="${esc(e.uid)}" value="${esc(e.end||'')}"></td><td>${esc(e.subject)}<div class="mini">${esc(e.student)}</div></td><td>${e.kind==='extra'?'One-off':'Regular'}</td><td>${e.hours}</td><td><select class="cell status ${e.status==='completed'?'done':e.status==='cancelled'?'cancelled':''}" data-status="${esc(e.uid)}"><option value="planned" ${e.status==='planned'?'selected':''}>Planned</option><option value="completed" ${e.status==='completed'?'selected':''}>Completed</option><option value="cancelled" ${e.status==='cancelled'?'selected':''}>Cancelled</option></select></td></tr>`).join('')||'<tr><td colspan="8">No lessons for this week</td></tr>';
+ let active=rows.filter(e=>e.status!=='cancelled'),done=rows.filter(e=>e.status==='completed');let sum=(arr,f)=>arr.reduce((s,e)=>s+f(e),0);
+ $('weekHours').textContent='Planned: '+sum(active,e=>num(e.hours))+' hrs';$('weekMoney').textContent='Projected: '+money(sum(active,income));$('completedHours').textContent='Completed: '+sum(done,e=>num(e.hours))+' hrs';$('completedMoney').textContent='Earned: '+money(sum(done,income));$('selectedEarn').textContent=money(sum(active,income));$('actualEarn').textContent=money(sum(done,income));$('extraHoursStat').textContent=sum(active.filter(e=>e.kind==='extra'),e=>num(e.hours))+' hrs';$('totalHours').textContent=sum(active,e=>num(e.hours))+' hrs'
+}
+
+function renderExtras(){$('extraBody').innerHTML=data.extras.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.student)}</td><td>${esc(fmt(e.start))}</td><td>${e.hours}</td><td>${money(e.rate)}/hr</td><td>${esc(e.status)}</td><td class="money">${money(e.rate*e.hours)}</td><td><button class="remove" data-extra-remove="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="8">No impromptu lessons yet.</td></tr>'}
+function renderStats(){let regular=data.regular.reduce((s,r)=>s+income(r),0),hours=data.regular.reduce((s,r)=>s+num(r.hours),0);$('weeklyEarn').textContent=money(regular);$('weeklyHours').textContent=hours+' hrs';$('month').textContent=money(regular*4);$('year').textContent=money(regular*52)}function render(){renderRegular();renderStandard();renderStats();renderExtras();renderWeek()}
+$('regularBody').addEventListener('change',e=>{let t=e.target,id=Number(t.dataset.id),field=t.dataset.field;if(!id||!field)return;let r=data.regular.find(x=>x.id===id);if(!r)return;r[field]=['rate','hours'].includes(field)?Math.max(0,num(t.value)):t.value;if(['day','start','end'].includes(field))r.review='';save();render()});$('regularBody').addEventListener('click',e=>{let id=Number(e.target.dataset.remove);if(id&&confirm('Delete regular lesson? Existing weekly snapshots will remain.')){data.regular=data.regular.filter(r=>r.id!==id);save();render()}});$('search').addEventListener('input',renderRegular);$('add').addEventListener('click',()=>{data.regular.push({id:Date.now(),student:'New student',subject:'',type:'hourly',rate:40,hours:1.5,day:'',start:'',end:'',review:''});save();render()});
+$('weekBody').addEventListener('change',e=>{
+ const el=e.target,field=el.dataset.weekEdit,uid=el.dataset.uid;
+ if(!field||!uid)return;
+ const rec=findWeekRecord(uid);if(!rec)return;
+ if(field==='date'&&monday(el.value)!==currentWeek){alert('Date must stay within the selected week.');renderWeek();return;}
+ rec[field]=el.value;
+ // Date/time changes are per-week overrides. Preserve original recurring timetable.
+ save();renderWeek();renderExtras();
+});
+$('weekBody').addEventListener('change',e=>{let uid=e.target.dataset.status;if(!uid)return;let status=e.target.value;if(uid.startsWith('e-')){let r=data.extras.find(x=>x.id===Number(uid.slice(2)));if(r)r.status=status}else{let r=ensureWeek(currentWeek).find(x=>x.uid===uid);if(r)r.status=status}save();renderWeek();renderExtras()});$('prev').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,-7);renderWeek()};$('next').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,7);renderWeek()};$('today').onclick=()=>{followingCurrentWeek=true;currentWeek=monday(iso(new Date()));renderWeek()};
+$('extraDate').value=iso(new Date());$('extraForm').addEventListener('submit',e=>{e.preventDefault();let hours=num($('extraHours').value);if(hours<=0)return alert('Hours must be greater than zero');let entry={id:Date.now(),student:$('extraStudent').value.trim(),date:$('extraDate').value,start:$('extraStart').value,hours,rate:num($('extraRate').value),status:$('extraStatus').value};data.extras.push(entry);currentWeek=monday(entry.date);followingCurrentWeek=currentWeek===monday(iso(new Date()));save();render();$('extraForm').reset();$('extraDate').value=iso(new Date());$('extraHours').value=1.5;$('extraRate').value=40});$('extraBody').addEventListener('click',e=>{let id=Number(e.target.dataset.extraRemove);if(id&&confirm('Delete this impromptu lesson?')){data.extras=data.extras.filter(x=>x.id!==id);save();render()}});
+
+// V8 calendar and schedule collision layer. All changes remain scoped to dated weekly records.
+let calendarView='time';
+function minuteOf(s){if(!/^\d\d:\d\d$/.test(s||''))return null;const [h,m]=s.split(':').map(Number);return h*60+m}
+function lessonRange(e){let a=minuteOf(e.start);if(a===null)return null;let b=minuteOf(e.end);if(b===null||b<=a)b=a+num(e.hours)*60;return {a,b}}
+function scheduleWarnings(entries,weekly=false){
+ const valid=entries.filter(e=>e.status!=='cancelled'&&e.day&&lessonRange(e));let warnings=[],bad=new Set();
+ for(let i=0;i<valid.length;i++)for(let j=i+1;j<valid.length;j++){
+  let a=valid[i],b=valid[j];if(a.day!==b.day)continue;
+  const x=lessonRange(a),y=lessonRange(b),overlap=x.a<y.b&&y.a<x.b;
+  const gap=Math.max(x.a-y.b,y.a-x.b);
+  if(overlap){warnings.push('Overlapping lessons: '+a.student+' and '+b.student+' on '+a.day+'.');bad.add(a.uid||a.id);bad.add(b.uid||b.id)}
+  else if(gap>=0&&gap<30){warnings.push('Less than 30 minutes between '+a.student+' and '+b.student+' on '+a.day+' — check travel time.')}
+ }
+ return {warnings:[...new Set(warnings)],bad}
+}
+function renderConflictWarnings(){
+ const regular=data.regular.filter(r=>r.day).map(r=>({...r,status:'planned'}));
+ const a=scheduleWarnings(regular);$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning">⚠ '+esc(w)+'</div>').join('');
+ const b=scheduleWarnings(weekEntries());$('conflictSummary').innerHTML=b.warnings.length?'<span class="conflict-warning" style="display:inline-block">⚠ '+b.warnings.length+' scheduling warning(s)</span>':'<span class="conflict-ok">✓ No detected overlaps</span>';
+ return b;
+}
+let calendarExpanded=false;
+let dragRecord=null;
+const preview=document.createElement('div');preview.id='dropPreview';document.body.appendChild(preview);
+const hoverCard=document.createElement('div');hoverCard.id='lessonHover';document.body.appendChild(hoverCard);
+function hidePreview(){preview.classList.remove('show');preview.style.display='none'}
+function hideHover(){hoverCard.classList.remove('show')}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+function hhmm(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function dropProposal(cell,ev){
+ const rec=dragRecord;if(!rec)return null;
+ const old=lessonRange(rec),duration=old?old.b-old.a:num(rec.hours)*60;
+ const rect=cell.getBoundingClientRect();
+ const fraction=clamp((ev.clientY-rect.top)/Math.max(1,rect.height),0,.999);
+ const minutes=Number(cell.dataset.hour)*60+Math.floor(fraction*4)*15;
+ return {rec,date:cell.dataset.date,start:hhmm(minutes),end:hhmm(minutes+duration),valid:minutes+duration<=1440};
+}
+function positionBubble(el,rect,preferredY){
+ const w=290,h=210,spaceRight=window.innerWidth-rect.right;
+ const right=spaceRight>w+36;
+ const x=right?rect.right+44:Math.max(10,rect.left-w-44);
+ const y=clamp(preferredY,12,window.innerHeight-h-12);
+ el.style.left=x+'px';el.style.top=y+'px';
+ el.classList.toggle('bubble-left',!right);
+ // SVG connector points from the floating bubble to the target lesson / cell.
+ const fromX=right?x:x+w, toX=right?rect.right:rect.left;
+ const fromY=y+45,toY=clamp(rect.top+rect.height/2,0,window.innerHeight);
+ const connector=document.getElementById('bubbleConnector');
+ connector.setAttribute('x1',fromX);connector.setAttribute('y1',fromY);
+ connector.setAttribute('x2',toX);connector.setAttribute('y2',toY);
+ connector.style.display='block';
+}
+const connectorSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');connectorSvg.id='connectorLayer';connectorSvg.setAttribute('aria-hidden','true');connectorSvg.innerHTML='<line id="bubbleConnector" x1="0" y1="0" x2="0" y2="0" />';document.body.appendChild(connectorSvg);
+function showPreview(cell,ev){const x=dropProposal(cell,ev);if(!x)return;
+ hideHover();const rect=cell.getBoundingClientRect();
+ preview.innerHTML='<strong>'+esc(x.rec.subject||x.rec.student)+'</strong><div>'+esc(x.date)+' · '+esc(fmt(x.start))+'–'+esc(fmt(x.end))+'</div><div class="preview-sub">'+esc(x.rec.student)+' · '+(x.valid?'Release to move':'Outside valid hours')+'</div>';
+ preview.style.display='block';preview.classList.add('show');positionBubble(preview,rect,ev.clientY-48);
+}
+function lessonTipMarkup(e){
+ const line=(label,value)=>'<div class="tip-row"><span class="tip-label">'+label+'</span><span class="tip-value">'+esc(value)+'</span></div>';
+ return line('Subject',e.subject||'Impromptu')+line('Time',fmt(e.start)+(e.end?' – '+fmt(e.end):''))+line('Student',e.student||'—')+line('Duration',String(e.hours||0)+' hours')+line('Status',e.status||'Planned');
+}
+function showHover(card,e){if(dragRecord)return;const r=card.getBoundingClientRect();
+ hoverCard.innerHTML=lessonTipMarkup(e);
+ hoverCard.classList.add('show');positionBubble(hoverCard,r,r.top);
+}
+function displayDate(s){const [y,m,d]=s.split('-');return d+'/'+m+'/'+y} function shortDate(s){const [y,m,d]=s.split('-');return Number(d)+'/'+Number(m)}
+function renderTimeCalendar(){
+ const entries=weekEntries(),{bad}=renderConflictWarnings();
+ const startHour=10,endHour=24;const height=58;$('timeCalendar').style.setProperty('--slot-h',height+'px');
+ const columns=days.map((day,i)=>({day,date:plusDays(currentWeek,i)}));
+ let out='<div class="tc-grid"><div class="tc-head">Time</div>'+columns.map(c=>'<div class="tc-head '+(c.date===iso(new Date())?'today':'')+'">'+c.day+'<br>'+shortDate(c.date)+'</div>').join('');
+ for(let h=startHour;h<endHour;h++){
+   out+='<div class="tc-time">'+String(h).padStart(2,'0')+':00</div>';
+   for(let d=0;d<7;d++)out+='<div class="tc-cell" data-date="'+columns[d].date+'" data-hour="'+h+'"></div>';
+ }
+ out+='</div>';$('timeCalendar').innerHTML=out;
+ // Partition overlapping events into side-by-side lanes, instead of stacking them.
+ const laneInfo=new Map();
+ for(const c of columns){const dayRows=entries.filter(e=>e.date===c.date&&lessonRange(e)).sort((a,b)=>lessonRange(a).a-lessonRange(b).a);
+  let group=[],end=-1;
+  function flush(){if(!group.length)return;const laneEnds=[];for(const e of group){const range=lessonRange(e);let lane=laneEnds.findIndex(v=>v<=range.a);if(lane<0){lane=laneEnds.length;laneEnds.push(range.b)}else laneEnds[lane]=range.b;laneInfo.set(e.uid,{lane,lanes:0})}const total=laneEnds.length;for(const e of group)laneInfo.get(e.uid).lanes=total;group=[]}
+  for(const e of dayRows){const r=lessonRange(e);if(group.length&&r.a>=end)flush();group.push(e);end=Math.max(end,r.b)}flush();
+ }
+ entries.forEach(e=>{
+  const range=lessonRange(e);if(!range)return;
+  const dayIndex=columns.findIndex(c=>c.date===e.date);if(dayIndex<0)return;
+  const hour=Math.floor(range.a/60),cell=$('timeCalendar').querySelector('.tc-cell[data-date="'+e.date+'"][data-hour="'+hour+'"]');if(!cell)return;
+  const card=document.createElement('div');card.className='tc-event '+(e.kind==='extra'?'extra ':'')+(e.status==='cancelled'?'cancelled ':'')+(bad.has(e.uid)?'overlap':'');
+  const lane=laneInfo.get(e.uid)||{lane:0,lanes:1};card.style.left='calc('+lane.lane*100/lane.lanes+'% + 2px)';card.style.width='calc('+100/lane.lanes+'% - 4px)';card.style.right='auto';
+  card.style.top=((range.a%60)/60*height+2)+'px';card.style.height=Math.max(22,(range.b-range.a)/60*height-4)+'px';
+  card.innerHTML='<strong>'+esc(fmt(e.start))+'–'+esc(fmt(e.end||''))+'</strong><div class="event-subject">'+esc(e.subject||'Impromptu')+'</div><div class="event-student">'+esc(e.student)+'</div>';
+  card.addEventListener('click',()=>{if(!dragRecord)openLessonEditor(e.uid)});
+  card.draggable=true;card.setAttribute('tabindex','0');card.setAttribute('aria-label',e.subject+' '+e.student+' '+fmt(e.start)+' to '+fmt(e.end));
+  card.addEventListener('mouseenter',()=>showHover(card,e));card.addEventListener('mouseleave',()=>{hideHover();if(!dragRecord)connectorSvg.style.display='none'});
+  card.addEventListener('focus',()=>showHover(card,e));card.addEventListener('blur',()=>{hideHover();connectorSvg.style.display='none'});
+  card.addEventListener('dragstart',ev=>{hideHover();dragRecord=e;ev.dataTransfer.setData('text/plain',e.uid);ev.dataTransfer.effectAllowed='move'});
+  card.addEventListener('dragend',()=>{dragRecord=null;hidePreview();connectorSvg.style.display='none'});cell.appendChild(card);
+ });
+ $('timeCalendar').querySelectorAll('.tc-cell').forEach(cell=>{
+  cell.addEventListener('dragover',ev=>{ev.preventDefault();cell.classList.add('drop-target');showPreview(cell,ev);connectorSvg.style.display='block'});
+  cell.addEventListener('dragleave',()=>cell.classList.remove('drop-target'));
+  cell.addEventListener('drop',ev=>{
+   ev.preventDefault();cell.classList.remove('drop-target');
+   const proposal=dropProposal(cell,ev);hidePreview();connectorSvg.style.display='none';
+   const uid=ev.dataTransfer.getData('text/plain'),rec=findWeekRecord(uid);
+   if(!rec||!proposal)return;
+   if(!proposal.valid){alert('Lesson would extend past midnight. Choose an earlier slot.');return}
+   rec.date=proposal.date;rec.start=proposal.start;rec.end=proposal.end;
+   dragRecord=null;save();renderWeek();renderExtras();
+  });
+ });
+ const unscheduled=entries.filter(e=>!lessonRange(e));
+ if(unscheduled.length)$('timeCalendar').insertAdjacentHTML('beforeend','<div class="tc-unscheduled">No confirmed time: '+unscheduled.map(e=>esc(e.student)).join(', ')+'</div>');
+}
+const baseRenderWeek=renderWeek;
+renderWeek=function(){baseRenderWeek();renderTimeCalendar();$('timeCalendar').hidden=false;$('actualCalendar').hidden=true;renderStandard()};
+const baseRenderStandard=renderStandard;
+renderStandard=function(){baseRenderStandard();const a=scheduleWarnings(data.regular.filter(r=>r.day).map(r=>({...r,status:'planned'})));$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning">⚠ '+esc(w)+'</div>').join('')};
+
+
+
+let editingUid=null;
+let editingWeek=null;
+function openLessonEditor(uid){
+ const e=findWeekRecord(uid);if(!e){alert('Could not locate this lesson. Please refresh the timetable.');return;}
+ editingUid=uid;editingWeek=currentWeek;
+ $('lessonEditName').textContent=(e.subject||'Impromptu')+' · '+e.student;
+ $('editDate').value=e.date||'';$('editStart').value=e.start||'';$('editEnd').value=e.end||'';
+ $('editStatus').value=e.status||'planned';
+ $('lessonDialog').showModal();
+}
+$('cancelEdit').onclick=()=>$('lessonDialog').close();
+function saveEditedLesson(ev){
+ if(ev)ev.preventDefault();
+ if(!editingUid){alert('No lesson selected.');return;}
+ const date=$('editDate').value,start=$('editStart').value,end=$('editEnd').value;
+ if(!date){alert('Please choose a date.');return;}
+ if(!start||!end){alert('Please enter both start and end times.');return;}
+ if(end<=start){alert('End time must be after start time.');return;}
+ if(monday(date)!==editingWeek){alert('Choose a date within the week you are editing.');return;}
+ let r;
+ if(editingUid.startsWith('e-'))r=data.extras.find(x=>String(x.id)===editingUid.slice(2));
+ else r=(data.weeks[editingWeek]||[]).find(x=>x.uid===editingUid);
+ if(!r){alert('This lesson could not be found in the saved week. No changes were made.');return;}
+ r.date=date;r.start=start;r.end=end;r.status=$('editStatus').value;
+ save();$('lessonDialog').close();editingUid=null;editingWeek=null;
+ render();
+}
+$('lessonEditForm').addEventListener('submit',saveEditedLesson);
+function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('undoBtn').onclick=undoLastChange;$('export').onclick=()=>download('tuition-tracker-v17-backup.json',JSON.stringify(data,null,2),'application/json');$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.regular)||!Array.isArray(obj.extras))throw Error('Invalid backup');if(confirm('Replace current data with this backup?')){data={regular:obj.regular,extras:obj.extras,weeks:obj.weeks||{}};save();render()}}catch(err){alert('Import failed: '+err.message)}e.target.value=''};$('csv').onclick=()=>{let rows=[['Student','Subject','Rate type','Rate SGD','Hours/week','Day','Start','End','Weekly earnings'],...ordered(data.regular).map(r=>[r.student,r.subject,r.type,r.rate,r.hours,r.day,r.start,r.end,income(r)])];download('tuition-regular.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')};$('reset').onclick=()=>{if(confirm('Restore the uploaded backup and erase subsequent changes? Export a backup first.')){data=structuredClone(EMBEDDED_BACKUP);save();render()}};document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id==='page-'+btn.dataset.tab));}));render();
+
+// Automatically follow the laptop's current Monday-Sunday week, unless browsing history.
+// Weekly records are immutable snapshots of the recurring timetable once created;
+// individual changes are saved in their own dated week and never carried forward.
+function checkCalendarRollover(){
+ const liveWeek=monday(iso(new Date()));
+ if(liveWeek!==lastCalendarWeek){
+   lastCalendarWeek=liveWeek;
+   if(followingCurrentWeek){currentWeek=liveWeek;renderWeek()}
+ }else if(followingCurrentWeek&&currentWeek!==liveWeek){
+   currentWeek=liveWeek;renderWeek();
+ }
+}
+setInterval(checkCalendarRollover,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCalendarRollover()});
+window.addEventListener('focus',checkCalendarRollover);
+
+
+// V9 live clock and next upcoming lesson; no external services.
+function updateLiveHeader(){
+ const now=new Date(),clock=document.getElementById('liveClock'),up=document.getElementById('nextLesson');
+ if(!clock||!up)return;
+ clock.textContent=now.toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+now.toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+ const today=iso(now),todayWeek=monday(today),candidates=[];
+ for(let w=0;w<3;w++){
+  const week=plusDays(todayWeek,w*7);
+  // Existing snapshots take precedence. Future weeks without snapshots use recurring template.
+  const rows=data.weeks[week]||data.regular.filter(r=>r.day).map(r=>({date:plusDays(week,dayIndex(r.day)),start:r.start,student:r.student,subject:r.subject,status:'planned'}));
+  for(const r of rows){if(r.status==='cancelled'||r.status==='completed'||!r.start||!r.date)continue;const when=new Date(r.date+'T'+r.start+':00');if(when>now)candidates.push({when,student:r.student,subject:r.subject})}
+  for(const r of data.extras){if(monday(r.date)!==week||r.status==='cancelled'||r.status==='completed'||!r.start)continue;const when=new Date(r.date+'T'+r.start+':00');if(when>now)candidates.push({when,student:r.student,subject:'Impromptu'})}
+ }
+ candidates.sort((a,b)=>a.when-b.when);const next=candidates[0];
+ up.innerHTML=next?'<strong>Next lesson:</strong> '+esc(next.student)+' · '+next.when.toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short'})+' at '+next.when.toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'No upcoming scheduled lessons';
+}
+const priorRenderV9=render;render=function(){priorRenderV9();updateLiveHeader()};
+updateLiveHeader();setInterval(updateLiveHeader,1000);
+document.getElementById('toggleZoom').addEventListener('click',()=>{calendarExpanded=!calendarExpanded;document.getElementById('toggleZoom').textContent=calendarExpanded?'Fit to screen':'Expand calendar';renderTimeCalendar()});
+window.addEventListener('resize',()=>{if(document.getElementById('page-history').classList.contains('active'))renderTimeCalendar()});
+
+// Separate lesson-management subtabs; existing forms and handlers stay intact.
+document.querySelectorAll('[data-editor-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ const selected=btn.dataset.editorTab;
+ document.querySelectorAll('[data-editor-tab]').forEach(b=>{
+  const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));
+ });
+ document.querySelectorAll('.editor-pane').forEach(p=>p.classList.toggle('active',p.id==='editor-'+selected));
+}));
+</script><script id="cloud-sync-script">
+(() => {
+ const URL='https://hcsoyevmrugnakxxwgeu.supabase.co';
+ const KEY='sb_publishable_6aCqWpmki1EUl6deh08ydg_ADEjzPTT';
+ const gate=document.getElementById('authGate'),status=document.getElementById('syncStatus'),error=document.getElementById('authError');
+ let client,uid=null,ready=false,busy=false,dirty=false,latest=null,remoteVersion=null,flushTimer=null,refreshing=false;
+ const statusText=t=>status.textContent=t;
+ const valid=x=>x&&Array.isArray(x.regular)&&Array.isArray(x.extras)&&x.weeks&&typeof x.weeks==='object';
+ const block=t=>{gate.hidden=false;error.textContent=t||'';ready=false;};
+ if(!window.supabase){block('Could not load the Supabase library. Check your internet connection.');return;}
+ client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+ async function fetchRemote(){return await client.from('tuition_tracker').select('data,updated_at').eq('user_id',uid).maybeSingle();}
+ async function loadRemote(){
+   statusText('Loading cloud records...');const {data:row,error:err}=await fetchRemote();if(err)throw err;
+   if(row){if(!valid(row.data))throw Error('Cloud record has an invalid format.');data=structuredClone(row.data);remoteVersion=row.updated_at;}
+   else {data={regular:[],extras:[],weeks:{}};remoteVersion=null;}
+   localStorage.setItem('tuition_tracker_v20_records',JSON.stringify(data));lastSaved=JSON.stringify(data);undoStack.length=0;
+   ready=true;dirty=false;latest=null;render();statusText(row?'Synced':'Cloud empty - import your JSON backup');gate.hidden=true;
+ }
+ async function login(){const {data:auth,error:err}=await client.auth.getUser();if(err||!auth?.user){block('');return;}uid=auth.user.id;try{await loadRemote();}catch(e){block('Cloud load failed: '+e.message);statusText('Cloud unavailable');}}
+ document.getElementById('authForm').addEventListener('submit',async e=>{
+   e.preventDefault();error.textContent='Signing in...';
+   const {error:err}=await client.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});
+   document.getElementById('authPassword').value='';if(err){error.textContent=err.message;return;}await login();
+ });
+ document.getElementById('signOut').addEventListener('click',async()=>{
+   if(dirty||busy){alert('Please wait until changes finish syncing before signing out.');return;}
+   await client.auth.signOut();uid=null;block('');statusText('Signed out');
+ });
+ window.queueCloudSave=(snapshot)=>{
+   if(!ready||!uid)return;
+   latest=snapshot;dirty=true;statusText('Unsaved changes...');clearTimeout(flushTimer);flushTimer=setTimeout(flush,650);
+ };
+ async function flush(){
+   if(!ready||!uid||busy||!dirty)return;
+   busy=true;const payload=latest;dirty=false;statusText('Syncing...');
+   try{
+     // Compare version before writing: refuse to silently overwrite changes from another device.
+     const {data:remote,error:readError}=await fetchRemote();if(readError)throw readError;
+     if((remote?.updated_at||null)!==remoteVersion){dirty=true;statusText('Sync conflict - export backup');
+       alert('Another device changed the tracker. Export a backup of your current changes, then refresh to load the cloud version. Nothing was overwritten.');return;}
+     let result;
+     if(remoteVersion){result=await client.from('tuition_tracker').update({data:JSON.parse(payload),updated_at:new Date().toISOString()}).eq('user_id',uid).eq('updated_at',remoteVersion).select('updated_at').single();}
+     else {result=await client.from('tuition_tracker').insert({user_id:uid,data:JSON.parse(payload)}).select('updated_at').single();}
+     if(result.error)throw result.error;
+     remoteVersion=result.data.updated_at;statusText('Synced');
+   }catch(e){dirty=true;statusText('Sync failed - retry needed');console.error('Cloud sync error',e);}
+   finally{busy=false;if(dirty&&status.textContent!=='Sync conflict - export backup'){clearTimeout(flushTimer);flushTimer=setTimeout(flush,5000);}}
+ }
+ async function checkForUpdates(){
+   if(!ready||!uid||dirty||busy||refreshing||document.hidden)return;
+   refreshing=true;try{const {data:row,error:err}=await fetchRemote();if(err)throw err;
+     if(row&&row.updated_at!==remoteVersion){if(!valid(row.data))throw Error('Invalid cloud data');data=structuredClone(row.data);remoteVersion=row.updated_at;localStorage.setItem('tuition_tracker_v20_records',JSON.stringify(data));lastSaved=JSON.stringify(data);undoStack.length=0;render();statusText('Updated from cloud');}
+   }catch(e){statusText('Cloud connection issue');}finally{refreshing=false;}
+ }
+ setInterval(checkForUpdates,12000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkForUpdates()});window.addEventListener('focus',checkForUpdates);
+ window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
+ login();
+})();
+</script></body></html>
+<style>
+#standardCalendar .overview-remove{position:absolute!important;right:5px!important;top:5px!important;z-index:30!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+#standardCalendar .overview-lesson{pointer-events:auto}
+</style>
