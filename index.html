@@ -390,8 +390,10 @@ const fresh=()=>({regular:structuredClone(initial),extras:[],weeks:{}});let data
 const undoStack=[];let lastSaved=localStorage.getItem(KEY)||JSON.stringify(data);let restoringUndo=false;
 function save(){
  const next=JSON.stringify(data);
+ const previousSaved=lastSaved;
  if(!restoringUndo && next!==lastSaved){undoStack.push(lastSaved);if(undoStack.length>40)undoStack.shift();}
  localStorage.setItem(KEY,next);lastSaved=next;
+ if(typeof window.queueCloudSave==='function' && next!==previousSaved) window.queueCloudSave(next);
  if(document.getElementById('undoBtn'))document.getElementById('undoBtn').disabled=!undoStack.length;
 }
 save();
