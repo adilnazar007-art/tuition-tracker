@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23050506'/%3E%3C/svg%3E"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
 <title>Tuition Tracker</title><style>
 :root{font-family:Inter,system-ui,Arial,sans-serif;background:#0b1220;color:#eef5ff}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f5bc5a;outline-offset:2px}.shell{max-width:1480px;margin:auto;padding:24px}header,.head,.toolbar,.nav,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{margin-bottom:20px}h1{font-size:30px;margin:4px 0}h2{font-size:19px;margin:0}p,.sub{color:#a9bdd4;margin:5px 0}.eyebrow{font-size:12px;letter-spacing:1px;color:#78e3bd;text-transform:uppercase}.btn{background:#223653;color:#f3f8ff;border:1px solid #486080;border-radius:9px;padding:10px 13px;font-weight:650}.btn:hover{background:#355273}.primary{background:#2876cf;border-color:#2876cf}.good{background:#167a60;border-color:#269f7f}.danger{background:#54283a;border-color:#9a465f}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 20px}.stat{border:1px solid #38516e;border-radius:14px;background:#18283e;padding:16px}.stat small{display:block;color:#b7c9dc;font-size:13px}.stat strong{display:block;font-size:25px;margin-top:8px}.green strong,.money{color:#78e3bd}.panel{border:1px solid #334b69;border-radius:14px;background:#142238;margin:20px 0;overflow:hidden}.head{padding:18px;border-bottom:1px solid #314763}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1100px}th{text-align:left;color:#c1d7ec;background:#1d314c;font-size:12px;text-transform:uppercase;letter-spacing:.3px}th,td{padding:10px;border-bottom:1px solid #2c415a}td{font-size:13px}tr:hover td{background:#1b304b}.cell{width:100%;min-width:85px;background:#0d1b2e;color:#fff;border:1px solid #3a5575;border-radius:7px;padding:9px}.student{min-width:115px}.subject{min-width:175px}.time{min-width:110px}.small{min-width:70px}.remove{background:#51263a;color:#ffd4dc;border:1px solid #98516a;border-radius:8px;padding:8px}.note{padding:13px 18px;color:#b5c7db;font-size:13px}.pill{background:#244e4b;color:#a5f2d9;padding:4px 8px;border-radius:999px;font-size:12px}.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:14px}.day{background:#1b2d46;border:1px solid #36516d;border-radius:10px;padding:10px;min-height:135px}.day h3{margin:0 0 10px;font-size:13px;color:#a9c8eb}.event{background:#294568;border-left:3px solid #69b9ff;border-radius:7px;padding:8px;margin-bottom:8px;font-size:12px;overflow-wrap:anywhere}.event.extra{border-left-color:#ffcc78;background:#55462e}.event.cancel{opacity:.5;text-decoration:line-through}.event strong{display:block;margin-bottom:4px}.muted{color:#a9bed3}.formgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:10px;padding:16px}.field label{display:block;color:#c3d6ea;font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;padding:10px;background:#0d1b2e;border:1px solid #426080;border-radius:8px;color:white}.formfoot{padding:0 16px 16px}.nav{padding:15px 18px;background:#1a2d45}.nav strong{font-size:18px}.status{padding:5px 8px;border-radius:8px;background:#294b63;color:#d3eafa}.status.done{background:#185843;color:#9ff2d1}.status.cancelled{background:#60343d;color:#ffd3d3}.foot{font-size:12px;color:#9cb4cf}.alert{color:#ffce82}.mini{font-size:12px;color:#a7bdd4}.compact{min-width:0}.compact td,.compact th{padding:10px}.weekSummary{padding:14px 18px;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #344b68;font-weight:700}.actions{margin:20px 0}@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.weekgrid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.stats{grid-template-columns:1fr}.weekgrid{grid-template-columns:1fr}.shell{padding:12px}}
 
@@ -873,7 +874,7 @@ thead th:first-child, tbody td:first-child {
   position: sticky;
   left: 0;
   z-index: 2;
-  background: #050506 !important;
+  background: rgba(12, 14, 18, 0.94) !important;
 }
 thead th:first-child { z-index: 3; }
 tr:hover td:first-child { background: #0c0d10 !important; }
@@ -1309,12 +1310,271 @@ tr:hover td:first-child { background: #0c0d10 !important; }
 }
 
 </style>
-</head><body><div id="authGate" role="dialog" aria-modal="true" aria-label="Tuition tracker sign in"><form id="authForm"><h2>Tuition Tracker</h2><p>Sign in to load your synced lessons.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="authError" role="alert"></div></form></div><main class="shell"><header><div><div class="eyebrow">V27</div><h1>Tuition Tracker</h1></div><div class="actions"><span id="syncStatus" role="status" style="font-size:12px;color:#b5d8d6">Sign in required</span><button class="btn" id="signOut" type="button">Sign out</button><button class="btn undo-btn" id="undoBtn" type="button" disabled title="Undo last change (Ctrl+Z)">↶ Undo</button><button class="btn" id="export">Export backup</button><button class="btn" id="import">Import backup</button><button class="btn" id="csv">Export CSV</button><input accept="application/json" hidden="" id="file" type="file"/></div></header><div class="live-status"><div class="status-tile"><span class="status-label">CURRENT DATE &amp; TIME</span><div class="clock-line"><span class="header-symbol" aria-hidden="true">📅</span><div aria-live="off" class="live-clock" id="liveClock"></div></div></div><div class="status-tile"><div class="clock-line"><span class="header-symbol" aria-hidden="true">📚</span><div class="next-lesson" id="nextLesson">Checking upcoming lessons…</div></div></div></div>
+<style id="sx-polish">
+/* Outlines, glass, motion, and the faint field. Schedule logic is untouched. */
+:root {
+  --hair: rgba(255, 255, 255, 0.16);
+  --hair-hot: rgba(255, 255, 255, 0.55);
+  --glass: rgba(10, 12, 16, 0.62);
+  --glass-solid: #0c0e12;
+}
+h1, h2, .eyebrow, .tabs .tab, .editor-subtab, .stat small, .status-label {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.55), transparent 1.6px),
+    radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,0.35), transparent 1.6px),
+    radial-gradient(1.2px 1.2px at 64% 22%, rgba(255,255,255,0.45), transparent 1.8px),
+    radial-gradient(1px 1px at 82% 64%, rgba(255,255,255,0.38), transparent 1.6px),
+    radial-gradient(1px 1px at 48% 44%, rgba(255,255,255,0.28), transparent 1.5px),
+    radial-gradient(1px 1px at 90% 12%, rgba(255,255,255,0.32), transparent 1.5px),
+    radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,0.26), transparent 1.5px),
+    radial-gradient(1.2px 1.2px at 72% 86%, rgba(255,255,255,0.34), transparent 1.8px),
+    radial-gradient(1px 1px at 36% 28%, rgba(255,255,255,0.22), transparent 1.4px),
+    radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.24), transparent 1.4px),
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, auto, auto, auto, auto, auto, auto, 56px 56px, 56px 56px;
+}
+.shell { position: relative; z-index: 1; }
+
+.panel, .stat, .status-tile, .lesson-dialog, #lessonHover, #dropPreview, #authForm {
+  background: var(--glass) !important;
+  background-color: var(--glass) !important;
+  border: 1px solid var(--hair) !important;
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow: none !important;
+}
+.panel { padding: 14px 14px 16px !important; }
+.stat { padding: 16px 16px 14px !important; }
+.status-tile { padding: 16px 18px 14px !important; }
+.lesson-dialog {
+  background: rgba(8, 10, 14, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  backdrop-filter: blur(22px) saturate(1.2);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+}
+#authGate {
+  background: rgba(5, 5, 6, 0.42) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#authForm { padding: 32px 28px !important; }
+#lessonHover, #dropPreview { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel, .stat, .status-tile, .lesson-dialog, #lessonHover, #dropPreview, #authForm {
+    background: var(--glass-solid) !important;
+  }
+}
+
+.cell, .field input, .field select, input, select, .lesson-dialog input, .lesson-dialog select, #authForm input {
+  border: 1px solid var(--hair) !important;
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  padding: 9px 10px !important;
+}
+.cell:hover, .field input:hover, .field select:hover, input:hover, select:hover,
+.cell:focus, .field input:focus, .field select:focus, input:focus, select:focus,
+.lesson-dialog input:focus, .lesson-dialog select:focus {
+  border-color: var(--hair-hot) !important;
+  box-shadow: 0 0 0 1px rgba(142, 180, 212, 0.35) !important;
+}
+#editStatus.just-completed {
+  border-color: rgba(142, 180, 212, 0.95) !important;
+  box-shadow: 0 0 0 3px rgba(142, 180, 212, 0.28) !important;
+}
+
+#standardCalendar.weekgrid,
+#page-history .time-calendar {
+  background: rgba(8, 10, 14, 0.35) !important;
+  border: 1px solid var(--hair) !important;
+}
+#page-history .tc-cell,
+#page-history .tc-cell:nth-child(odd),
+#page-history .tc-cell:nth-child(even),
+#standardCalendar .overview-axis-track,
+#standardCalendar .overview-day {
+  background-color: transparent !important;
+}
+#standardCalendar .overview-track {
+  background-color: transparent !important;
+}
+#standardCalendar .overview-lesson,
+#page-history .tc-event {
+  animation: lessonIn 260ms ease backwards;
+}
+#standardCalendar .overview-lesson:not(.overview-extra),
+#page-history .tc-event:not(.extra):not(.overlap) {
+  border: 1px solid var(--hair) !important;
+  border-left: 2px solid var(--blue) !important;
+  background: rgba(18, 28, 38, 0.9) !important;
+}
+#standardCalendar .overview-extra,
+#page-history .tc-event.extra {
+  border: 1px solid var(--hair) !important;
+  border-left: 2px solid var(--copper) !important;
+  background: rgba(32, 24, 16, 0.9) !important;
+}
+#standardCalendar .overview-lesson:hover,
+#standardCalendar .overview-lesson:focus-visible,
+#page-history .tc-event:hover,
+#page-history .tc-event:focus-visible {
+  border-color: var(--hair-hot) !important;
+}
+#standardCalendar .overview-lesson:not(.overview-extra):hover,
+#standardCalendar .overview-lesson:not(.overview-extra):focus-visible,
+#page-history .tc-event:not(.extra):hover {
+  border-left-color: var(--blue) !important;
+}
+#standardCalendar .overview-extra:hover,
+#page-history .tc-event.extra:hover {
+  border-left-color: var(--copper) !important;
+}
+#page-history .tc-event.overlap {
+  border: 1px solid var(--copper) !important;
+  border-left: 2px solid var(--blue) !important;
+}
+#standardCalendar .overview-day:nth-child(2) .overview-lesson { animation-delay: 30ms; }
+#standardCalendar .overview-day:nth-child(3) .overview-lesson { animation-delay: 60ms; }
+#standardCalendar .overview-day:nth-child(4) .overview-lesson { animation-delay: 90ms; }
+#standardCalendar .overview-day:nth-child(5) .overview-lesson { animation-delay: 120ms; }
+#standardCalendar .overview-day:nth-child(6) .overview-lesson { animation-delay: 150ms; }
+#standardCalendar .overview-day:nth-child(7) .overview-lesson { animation-delay: 180ms; }
+#standardCalendar .overview-day:nth-child(8) .overview-lesson { animation-delay: 210ms; }
+@keyframes lessonIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tabs { position: relative !important; }
+.tabs::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 3);
+  height: 2px;
+  background: #8eb4d4;
+  box-shadow: 0 0 14px rgba(142, 180, 212, 0.9);
+  transform: translateX(0);
+  transition: transform 240ms ease;
+  pointer-events: none;
+}
+.tabs:has(.tab:nth-child(2).active)::after { transform: translateX(100%); }
+.tabs:has(.tab:nth-child(3).active)::after { transform: translateX(200%); }
+.tabs .tab.active { border-bottom-color: transparent !important; }
+.editor-subtabs { position: relative; }
+.editor-subtab.active { box-shadow: inset 0 -2px 0 var(--copper), 0 8px 16px rgba(198, 162, 122, 0.08) !important; }
+
+.btn, header .actions .btn, #calendarZoom button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:active:not(:disabled), #calendarZoom button:active {
+  transform: scale(0.97) !important;
+}
+.btn svg, .conflict-warning svg, .conflict-ok svg, .tick-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+#standardCalendar .overview-remove {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(8, 10, 14, 0.55) !important;
+}
+#standardCalendar .overview-remove:hover,
+#standardCalendar .overview-remove:focus-visible {
+  border-color: var(--hair-hot) !important;
+  color: var(--copper) !important;
+}
+#standardCalendar .overview-remove:not(:has(svg))::before {
+  content: "×";
+  font-size: 16px;
+  line-height: 1;
+}
+#standardCalendar .overview-remove svg { width: 14px; height: 14px; }
+.conflict-warning, .conflict-ok {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+#dialogTick {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: #8eb4d4;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(8, 12, 16, 0.72);
+  pointer-events: none;
+  opacity: 0;
+}
+#saveEdit .tick-icon { display: none; }
+#saveEdit.is-saved .tick-icon {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  animation: tickPop 220ms ease;
+}
+@keyframes tickPop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.lesson-dialog.is-closing::backdrop {
+  animation: backOut 180ms ease forwards;
+}
+@keyframes backOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.lesson-dialog[open]::backdrop {
+  animation: backIn 220ms ease;
+}
+@keyframes backIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 700px) {
+  .panel, .lesson-dialog, #authForm {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .tabs .tab { white-space: normal !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-lesson, .tc-event, .tabpage, .tabpage.active, .editor-pane, .editor-pane.active,
+  .lesson-dialog, .lesson-dialog::backdrop, #saveEdit .tick-icon, .tabs::after, .btn, .btn:active {
+    animation: none !important;
+    transition: none !important;
+  }
+  .btn:active:not(:disabled) { transform: none !important; }
+}
+
+</style>
+</head><body><div id="authGate" role="dialog" aria-modal="true" aria-label="Tuition tracker sign in"><form id="authForm"><h2>Tuition Tracker</h2><p>Sign in to load your synced lessons.</p><label>Email<input id="authEmail" type="email" autocomplete="username" required></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button><div id="authError" role="alert"></div></form></div><main class="shell"><header><div><div class="eyebrow">V27</div><h1>Tuition Tracker</h1></div><div class="actions"><span id="syncStatus" role="status" style="font-size:12px;color:#b5d8d6">Sign in required</span><button class="btn" id="signOut" type="button"><i data-lucide="log-out"></i> Sign out</button><button class="btn undo-btn" id="undoBtn" type="button" disabled title="Undo last change (Ctrl+Z)"><i data-lucide="undo-2"></i> Undo</button><button class="btn" id="export"><i data-lucide="download"></i> Export backup</button><button class="btn" id="import"><i data-lucide="upload"></i> Import backup</button><button class="btn" id="csv"><i data-lucide="file-spreadsheet"></i> Export CSV</button><input accept="application/json" hidden="" id="file" type="file"/></div></header><div class="live-status"><div class="status-tile"><span class="status-label">CURRENT DATE &amp; TIME</span><div class="clock-line"><span class="header-symbol" aria-hidden="true">📅</span><div aria-live="off" class="live-clock" id="liveClock"></div></div></div><div class="status-tile"><div class="clock-line"><span class="header-symbol" aria-hidden="true">📚</span><div class="next-lesson" id="nextLesson">Checking upcoming lessons…</div></div></div></div>
 <nav aria-label="Tracker sections" class="tabs"><button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="history">Weekly history</button><button class="tab" data-tab="lessons">Manage lessons</button></nav>
 <div class="tabpage active" id="page-dashboard"><div class="overviewOnly">
 <section class="panel calendarPanel"><div class="head"><div><h2>WEEKLY TIMETABLE</h2></div></div><div class="warning-area" id="regularWarnings"></div><div class="weekgrid" id="standardCalendar"></div></section>
-</div></div><div class="tabpage" id="page-lessons"><div aria-label="Lesson type" class="editor-subtabs" role="tablist"><button aria-selected="true" class="editor-subtab active" data-editor-tab="regular" type="button">Regular Lessons</button><button aria-selected="false" class="editor-subtab" data-editor-tab="impromptu" type="button">Impromptu Lessons</button></div><div class="editor-pane active" id="editor-regular"><section class="panel regularPanel"><div class="head"><div><h2>Regular Lessons <span class="pill" id="count"></span></h2></div><div class="toolbar"><input aria-label="Search students" class="cell" id="search" placeholder="Search students or subjects"/><button class="btn primary" id="add">+ Add regular lesson</button></div></div><div class="scroll"><table><thead><tr><th>Student</th><th>Subject(s)</th><th>Rate type</th><th>Rate S$</th><th>Hours / week</th><th>Day</th><th>Start</th><th>End</th><th>Weekly earnings</th><th></th></tr></thead><tbody id="regularBody"></tbody></table></div></section></div><div class="editor-pane" id="editor-impromptu"><section class="panel"><div class="head"><div><h2>Impromptu / one-off lessons</h2></div></div><form id="extraForm"><div class="formgrid"><div class="field"><label for="extraStudent">Student / description</label><input id="extraStudent" placeholder="e.g. Advait — revision" required=""/></div><div class="field"><label for="extraDate">Lesson date</label><input id="extraDate" required="" type="date"/></div><div class="field"><label for="extraStart">Start time</label><input id="extraStart" type="time"/></div><div class="field"><label for="extraHours">Hours</label><input id="extraHours" min="0.25" required="" step="0.25" type="number" value="1.5"/></div><div class="field"><label for="extraRate">Rate S$/hr</label><input id="extraRate" min="0" required="" step="0.5" type="number" value="40"/></div><div class="field"><label for="extraStatus">Status</label><select id="extraStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div></div><div class="formfoot"><button class="btn good" type="submit">+ Add impromptu lesson</button></div></form><div class="scroll"><table class="compact"><thead><tr><th>Date</th><th>Student / description</th><th>Time</th><th>Hours</th><th>Rate</th><th>Status</th><th>Earnings</th><th></th></tr></thead><tbody id="extraBody"></tbody></table></div></section><section class="stats extraStats"><div class="stat"><small>Selected week’s extra lesson hours</small><strong id="extraHoursStat"></strong></div><div class="stat green"><small>Selected week’s total planned hours</small><strong id="totalHours"></strong></div></section></div></div><div class="tabpage" id="page-history"><section class="panel"><div class="head"><div><h2>Week-by-week timetable &amp; history</h2></div></div><div class="nav"><button class="btn" id="prev">← Previous week</button><strong id="weekLabel"></strong><div class="toolbar"><button class="btn" id="today">This week</button><button class="btn" id="next">Next week →</button></div></div><div class="caltools"><div id="conflictSummary" role="status"></div><div id="calendarZoom"><button id="toggleZoom" type="button">Expand calendar</button></div></div><div class="time-calendar" id="timeCalendar"></div><div class="weekgrid" id="actualCalendar" style="display:none!important"></div><div class="history-edit-hint">Click a lesson in the calendar to edit its date, time or status.</div><table hidden=""><tbody id="weekBody"></tbody></table><div class="weekSummary"><span id="weekHours"></span><span id="weekMoney"></span><span id="completedHours"></span><span id="completedMoney"></span></div></section>
-</div><section class="bottom-metrics" aria-label="Earnings and hours"><h2>Weekly summary</h2><section class="stats" id="topStats"><div class="stat green"><small>Regular weekly earnings</small><strong id="weeklyEarn"></strong></div><div class="stat"><small>Regular weekly teaching hours</small><strong id="weeklyHours"></strong></div><div class="stat"><small>Selected week's scheduled earnings</small><strong id="selectedEarn"></strong></div><div class="stat"><small>Selected week's completed earnings</small><strong id="actualEarn"></strong></div></section><section class="stats projections"><div class="stat"><small>Regular 4-week projection</small><strong id="month"></strong></div><div class="stat"><small>Regular 52-week projection</small><strong id="year"></strong></div></section></section><div class="actions"><button class="btn danger" id="reset">Restore original records</button><span class="foot">Cloud sync enabled · Export a backup regularly.</span></div><dialog class="lesson-dialog" id="lessonDialog"><form id="lessonEditForm"><h2>Edit this week's lesson</h2><div id="lessonEditName"></div><label>Date<input id="editDate" required="" type="date"/></label><label>Start<input id="editStart" required="" type="time"/></label><label>End<input id="editEnd" required="" type="time"/></label><label>Status<select id="editStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><div class="dialog-actions"><button class="btn" id="cancelEdit" type="button">Cancel</button><button class="btn primary" type="submit">Save changes</button></div></form></dialog></main>
+</div></div><div class="tabpage" id="page-lessons"><div aria-label="Lesson type" class="editor-subtabs" role="tablist"><button aria-selected="true" class="editor-subtab active" data-editor-tab="regular" type="button">Regular Lessons</button><button aria-selected="false" class="editor-subtab" data-editor-tab="impromptu" type="button">Impromptu Lessons</button></div><div class="editor-pane active" id="editor-regular"><section class="panel regularPanel"><div class="head"><div><h2>Regular Lessons <span class="pill" id="count"></span></h2></div><div class="toolbar"><input aria-label="Search students" class="cell" id="search" placeholder="Search students or subjects"/><button class="btn primary" id="add"><i data-lucide="plus"></i> Add regular lesson</button></div></div><div class="scroll"><table><thead><tr><th>Student</th><th>Subject(s)</th><th>Rate type</th><th>Rate S$</th><th>Hours / week</th><th>Day</th><th>Start</th><th>End</th><th>Weekly earnings</th><th></th></tr></thead><tbody id="regularBody"></tbody></table></div></section></div><div class="editor-pane" id="editor-impromptu"><section class="panel"><div class="head"><div><h2>Impromptu / one-off lessons</h2></div></div><form id="extraForm"><div class="formgrid"><div class="field"><label for="extraStudent">Student / description</label><input id="extraStudent" placeholder="e.g. Advait — revision" required=""/></div><div class="field"><label for="extraDate">Lesson date</label><input id="extraDate" required="" type="date"/></div><div class="field"><label for="extraStart">Start time</label><input id="extraStart" type="time"/></div><div class="field"><label for="extraHours">Hours</label><input id="extraHours" min="0.25" required="" step="0.25" type="number" value="1.5"/></div><div class="field"><label for="extraRate">Rate S$/hr</label><input id="extraRate" min="0" required="" step="0.5" type="number" value="40"/></div><div class="field"><label for="extraStatus">Status</label><select id="extraStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div></div><div class="formfoot"><button class="btn good" type="submit"><i data-lucide="plus"></i> Add impromptu lesson</button></div></form><div class="scroll"><table class="compact"><thead><tr><th>Date</th><th>Student / description</th><th>Time</th><th>Hours</th><th>Rate</th><th>Status</th><th>Earnings</th><th></th></tr></thead><tbody id="extraBody"></tbody></table></div></section><section class="stats extraStats"><div class="stat"><small>Selected week’s extra lesson hours</small><strong id="extraHoursStat"></strong></div><div class="stat green"><small>Selected week’s total planned hours</small><strong id="totalHours"></strong></div></section></div></div><div class="tabpage" id="page-history"><section class="panel"><div class="head"><div><h2>Week-by-week timetable &amp; history</h2></div></div><div class="nav"><button class="btn" id="prev"><i data-lucide="chevron-left"></i> Previous week</button><strong id="weekLabel"></strong><div class="toolbar"><button class="btn" id="today">This week</button><button class="btn" id="next">Next week <i data-lucide="chevron-right"></i></button></div></div><div class="caltools"><div id="conflictSummary" role="status"></div><div id="calendarZoom"><button id="toggleZoom" type="button">Expand calendar</button></div></div><div class="time-calendar" id="timeCalendar"></div><div class="weekgrid" id="actualCalendar" style="display:none!important"></div><div class="history-edit-hint">Click a lesson in the calendar to edit its date, time or status.</div><table hidden=""><tbody id="weekBody"></tbody></table><div class="weekSummary"><span id="weekHours"></span><span id="weekMoney"></span><span id="completedHours"></span><span id="completedMoney"></span></div></section>
+</div><section class="bottom-metrics" aria-label="Earnings and hours"><h2>Weekly summary</h2><section class="stats" id="topStats"><div class="stat green"><small>Regular weekly earnings</small><strong id="weeklyEarn"></strong></div><div class="stat"><small>Regular weekly teaching hours</small><strong id="weeklyHours"></strong></div><div class="stat"><small>Selected week's scheduled earnings</small><strong id="selectedEarn"></strong></div><div class="stat"><small>Selected week's completed earnings</small><strong id="actualEarn"></strong></div></section><section class="stats projections"><div class="stat"><small>Regular 4-week projection</small><strong id="month"></strong></div><div class="stat"><small>Regular 52-week projection</small><strong id="year"></strong></div></section></section><div class="actions"><button class="btn danger" id="reset"><i data-lucide="rotate-ccw"></i> Restore original records</button><span class="foot">Cloud sync enabled · Export a backup regularly.</span></div><dialog class="lesson-dialog" id="lessonDialog"><form id="lessonEditForm"><div id="dialogTick" aria-hidden="true"><i data-lucide="check"></i></div><h2>Edit this week's lesson</h2><div id="lessonEditName"></div><label>Date<input id="editDate" required="" type="date"/></label><label>Start<input id="editStart" required="" type="time"/></label><label>End<input id="editEnd" required="" type="time"/></label><label>Status<select id="editStatus"><option value="planned">Planned</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></label><div class="dialog-actions"><button class="btn" id="cancelEdit" type="button">Cancel</button><button class="btn primary" id="saveEdit" type="submit"><i data-lucide="check" class="tick-icon"></i><span>Save changes</span></button></div></form></dialog></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script>
 const initial=[];
 const EMBEDDED_BACKUP={regular:[],extras:[],weeks:{}};const KEY='tuition_tracker_v20_records',OLD='tuition_tracker_v6_records';const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=n=>Number(n)||0;const money=n=>'S$'+num(n).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});const income=r=>r.type==='fixed'?num(r.rate):num(r.rate)*num(r.hours);const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const fromIso=s=>new Date(s+'T12:00:00');const plusDays=(s,n)=>{let d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)};const monday=s=>{let d=fromIso(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};const fmt=s=>s?new Date('2000-01-01T'+s+':00').toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'Time TBC';const dayIndex=d=>days.indexOf(d)<0?7:days.indexOf(d);const ordered=arr=>arr.slice().sort((a,b)=>dayIndex(a.day)-dayIndex(b.day)||(a.start||'99:99').localeCompare(b.start||'99:99')||String(a.student).localeCompare(String(b.student)));
@@ -1351,7 +1611,7 @@ document.addEventListener('keydown',ev=>{
   ev.preventDefault();undoLastChange();
  }
 });function input(r,key,type='text',cl=''){return `<input class="cell ${cl}" data-id="${r.id}" data-field="${key}" type="${type}" ${type==='number'?'min="0" step="0.25"':''} value="${esc(r[key])}">`}function select(r,key,opts){return `<select class="cell" data-id="${r.id}" data-field="${key}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${r[key]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`}
-function renderRegular(){const q=$('search').value.toLowerCase();$('count').textContent=data.regular.length+' entries';$('regularBody').innerHTML=ordered(data.regular).filter(r=>(r.student+' '+r.subject).toLowerCase().includes(q)).map(r=>`<tr><td>${input(r,'student','text','student')}</td><td>${input(r,'subject','text','subject')}</td><td>${select(r,'type',[['hourly','Hourly'],['fixed','Fixed weekly']])}</td><td>${input(r,'rate','number','small')}</td><td>${input(r,'hours','number','small')}</td><td>${select(r,'day',[['','Unscheduled'],...days.map(d=>[d,d])])}</td><td>${input(r,'start','time','time')}</td><td>${input(r,'end','time','time')}</td><td class="money">${money(income(r))}${r.review?'<div class="mini alert">⚠ Check old timing</div>':''}</td><td><button class="remove" data-remove="${r.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="10">No matches</td></tr>'}
+function renderRegular(){const q=$('search').value.toLowerCase();$('count').textContent=data.regular.length+' entries';$('regularBody').innerHTML=ordered(data.regular).filter(r=>(r.student+' '+r.subject).toLowerCase().includes(q)).map(r=>`<tr><td>${input(r,'student','text','student')}</td><td>${input(r,'subject','text','subject')}</td><td>${select(r,'type',[['hourly','Hourly'],['fixed','Fixed weekly']])}</td><td>${input(r,'rate','number','small')}</td><td>${input(r,'hours','number','small')}</td><td>${select(r,'day',[['','Unscheduled'],...days.map(d=>[d,d])])}</td><td>${input(r,'start','time','time')}</td><td>${input(r,'end','time','time')}</td><td class="money">${money(income(r))}${r.review?'<div class="mini alert"><i data-lucide="triangle-alert"></i> Check old timing</div>':''}</td><td><button class="remove" data-remove="${r.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="10">No matches</td></tr>'}
 function calendar(container,entries){$(container).innerHTML=days.map((day,i)=>{let rows=entries.filter(e=>e.day===day).sort((a,b)=>(a.start||'99:99').localeCompare(b.start||'99:99'));return `<div class="day"><h3>${day.toUpperCase()}</h3><div class="lesson-strip">${rows.length?rows.map(e=>`<div class="event ${e.kind==='extra'?'extra':''} ${e.status==='cancelled'?'cancel':''}"><strong>${esc(fmt(e.start))}${e.end?' – '+esc(fmt(e.end)):''}</strong><span class="event-subject">${esc(e.subject||'')}</span><span class="event-student">${esc(e.student)}</span>${e.kind==='extra'?'<span>One-off</span>':''}</div>`).join(''):'<span class="mini">No lessons</span>'}</div></div>`}).join('')}
 // Cancel directly from Overview. Mark the occurrence cancelled, never delete the recurring lesson.
 function cancelOverviewLesson(button){
@@ -1394,7 +1654,7 @@ function renderStandard(){
      const duration=end!==null&&start!==null?Math.max(35,(end-start)/60*slotHeight):55;
      const label=e.kind==='extra'?'Impromptu':'Regular';
      const time=e.start?(fmt(e.start)+' – '+(e.end?fmt(e.end):fmtMinutes(end))):'Time TBC';
-     return `<div class="overview-lesson ${e.kind==='extra'?'overview-extra':''} ${e.status==='cancelled'?'overview-cancelled':''}" tabindex="0" data-idx="${i}-${j}" data-lesson-uid="${esc(e.uid)}" style="top:${top}px;height:${duration}px" aria-label="${esc(time+' '+(e.subject||label)+' '+e.student)}"><span class="overview-time">${esc(time)}</span><span class="overview-subject">${esc(e.subject||label)}</span><span class="overview-student">${esc(e.student)}</span>${e.kind==='regular'?'<button type="button" class="overview-remove" title="Cancel this week only" aria-label="Cancel this week only">×</button>':''}</div>`;
+     return `<div class="overview-lesson ${e.kind==='extra'?'overview-extra':''} ${e.status==='cancelled'?'overview-cancelled':''}" tabindex="0" data-idx="${i}-${j}" data-lesson-uid="${esc(e.uid)}" style="top:${top}px;height:${duration}px" aria-label="${esc(time+' '+(e.subject||label)+' '+e.student)}"><span class="overview-time">${esc(time)}</span><span class="overview-subject">${esc(e.subject||label)}</span><span class="overview-student">${esc(e.student)}</span>${e.kind==='regular'?'<button type="button" class="overview-remove" title="Cancel this week only" aria-label="Cancel this week only"><i data-lucide="x"></i></button>':''}</div>`;
    }).join('');
    return `<div class="overview-day"><div class="overview-day-name">${day.toUpperCase()} <span>${shortDate(plusDays(key,i))}</span></div><div class="overview-track">${cards}</div></div>`;
  }).join('');
@@ -1655,8 +1915,8 @@ function scheduleWarnings(entries,weekly=false){
 }
 function renderConflictWarnings(){
  const regular=data.regular.filter(r=>r.day).map(r=>({...r,status:'planned'}));
- const a=scheduleWarnings(regular);$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning">⚠ '+esc(w)+'</div>').join('');
- const b=scheduleWarnings(weekEntries());$('conflictSummary').innerHTML=b.warnings.length?'<span class="conflict-warning" style="display:inline-block">⚠ '+b.warnings.length+' scheduling warning(s)</span>':'<span class="conflict-ok">✓ No detected overlaps</span>';
+ const a=scheduleWarnings(regular);$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning"><i data-lucide="triangle-alert"></i> '+esc(w)+'</div>').join('');
+ const b=scheduleWarnings(weekEntries());$('conflictSummary').innerHTML=b.warnings.length?'<span class="conflict-warning"><i data-lucide="triangle-alert"></i> '+b.warnings.length+' scheduling warning(s)</span>':'<span class="conflict-ok"><i data-lucide="check"></i> No detected overlaps</span>';
  return b;
 }
 let calendarExpanded=false;
@@ -1726,7 +1986,7 @@ function renderTimeCalendar(){
   const range=lessonRange(e);if(!range)return;
   const dayIndex=columns.findIndex(c=>c.date===e.date);if(dayIndex<0)return;
   const hour=Math.floor(range.a/60),cell=$('timeCalendar').querySelector('.tc-cell[data-date="'+e.date+'"][data-hour="'+hour+'"]');if(!cell)return;
-  const card=document.createElement('div');card.className='tc-event '+(e.kind==='extra'?'extra ':'')+(e.status==='cancelled'?'cancelled ':'')+(bad.has(e.uid)?'overlap':'');
+  const card=document.createElement('div');card.style.animationDelay=(dayIndex*28)+'ms';card.className='tc-event '+(e.kind==='extra'?'extra ':'')+(e.status==='cancelled'?'cancelled ':'')+(bad.has(e.uid)?'overlap':'');
   const lane=laneInfo.get(e.uid)||{lane:0,lanes:1};card.style.left='calc('+lane.lane*100/lane.lanes+'% + 2px)';card.style.width='calc('+100/lane.lanes+'% - 4px)';card.style.right='auto';
   card.style.top=((range.a%60)/60*height+2)+'px';card.style.height=Math.max(22,(range.b-range.a)/60*height-4)+'px';
   card.innerHTML='<strong>'+esc(fmt(e.start))+'–'+esc(fmt(e.end||''))+'</strong><div class="event-subject">'+esc(e.subject||'Impromptu')+'</div><div class="event-student">'+esc(e.student)+'</div>';
@@ -1757,7 +2017,7 @@ function renderTimeCalendar(){
 const baseRenderWeek=renderWeek;
 renderWeek=function(){baseRenderWeek();renderTimeCalendar();$('timeCalendar').hidden=false;$('actualCalendar').hidden=true;renderStandard()};
 const baseRenderStandard=renderStandard;
-renderStandard=function(){baseRenderStandard();const a=scheduleWarnings(data.regular.filter(r=>r.day).map(r=>({...r,status:'planned'})));$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning">⚠ '+esc(w)+'</div>').join('')};
+renderStandard=function(){baseRenderStandard();const a=scheduleWarnings(data.regular.filter(r=>r.day).map(r=>({...r,status:'planned'})));$('regularWarnings').innerHTML=a.warnings.map(w=>'<div class="conflict-warning"><i data-lucide="triangle-alert"></i> '+esc(w)+'</div>').join('')};
 
 
 
@@ -1897,7 +2157,195 @@ document.querySelectorAll('[data-editor-tab]').forEach(btn=>btn.addEventListener
  window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue='';}});
  login();
 })();
-</script></body></html>
+</script>
+<script>
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animate = null;
+let createIcons = null;
+let iconSet = null;
+
+function paint() {
+  if (!createIcons || !iconSet) return;
+  try { createIcons({ icons: iconSet, attrs: { 'stroke-width': '1.75' } }); }
+  catch (err) { console.warn(err); }
+}
+
+function hook(name) {
+  const prev = window[name];
+  if (typeof prev !== 'function' || prev.__painted) return;
+  const wrapped = function () {
+    const result = prev.apply(this, arguments);
+    paint();
+    return result;
+  };
+  wrapped.__painted = true;
+  window[name] = wrapped;
+}
+hook('render');
+hook('renderWeek');
+
+function popTick() {
+  const el = document.getElementById('dialogTick');
+  if (!el) return;
+  el.style.opacity = '0';
+  el.style.transform = 'scale(0.6)';
+  if (!animate || reduceMotion()) {
+    el.style.opacity = '1';
+    el.style.transform = 'scale(1)';
+    setTimeout(() => { el.style.opacity = '0'; }, 320);
+    return;
+  }
+  Promise.resolve(animate(el, { opacity: [0, 1, 0], transform: ['scale(0.6)', 'scale(1)', 'scale(1)'] }, { duration: 0.55 }))
+    .catch(() => { el.style.opacity = '0'; });
+}
+
+function saveLooksValid() {
+  const date = document.getElementById('editDate');
+  const start = document.getElementById('editStart');
+  const end = document.getElementById('editEnd');
+  if (!date || !start || !end) return false;
+  if (!date.value || !start.value || !end.value || end.value <= start.value) return false;
+  return true;
+}
+
+function wireDialog(motion) {
+  const dlg = document.getElementById('lessonDialog');
+  const form = document.getElementById('lessonEditForm');
+  const saveBtn = document.getElementById('saveEdit');
+  const status = document.getElementById('editStatus');
+  if (!dlg || !form || dlg.__motion) return;
+  dlg.__motion = true;
+  const nativeShow = dlg.showModal.bind(dlg);
+  const nativeClose = dlg.close.bind(dlg);
+
+  dlg.showModal = function () {
+    saveBtn?.classList.remove('is-saved');
+    const tick = document.getElementById('dialogTick');
+    if (tick) tick.style.opacity = '0';
+    if (motion && !reduceMotion()) {
+      form.style.opacity = '0';
+      form.style.transform = 'scale(0.94)';
+    }
+    nativeShow();
+    if (!motion || reduceMotion()) {
+      form.style.opacity = '';
+      form.style.transform = '';
+      return;
+    }
+    motion(form, { opacity: 1, transform: 'scale(1)' }, { duration: 0.28, ease: [0.22, 1, 0.36, 1] });
+  };
+
+  dlg.close = function () {
+    if (!dlg.open) return;
+    if (dlg.dataset.closing === '1') return;
+    const finish = () => {
+      if (dlg.dataset.closing === 'done') return;
+      dlg.dataset.closing = 'done';
+      dlg.classList.remove('is-closing');
+      form.style.opacity = '';
+      form.style.transform = '';
+      delete dlg.dataset.closing;
+      nativeClose();
+    };
+    if (!motion || reduceMotion()) { nativeClose(); return; }
+    dlg.dataset.closing = '1';
+    dlg.classList.add('is-closing');
+    let settled = false;
+    const done = () => { if (settled) return; settled = true; finish(); };
+    try {
+      Promise.resolve(motion(form, { opacity: 0, transform: 'scale(0.96)' }, { duration: 0.26 })).then(done).catch(done);
+    } catch (err) { done(); }
+    setTimeout(done, 360);
+  };
+
+  form.addEventListener('submit', () => {
+    if (!saveLooksValid()) return;
+    saveBtn?.classList.add('is-saved');
+    popTick();
+  }, true);
+  status?.addEventListener('change', () => {
+    if (status.value !== 'completed') return;
+    status.classList.remove('just-completed');
+    void status.offsetWidth;
+    status.classList.add('just-completed');
+    popTick();
+    setTimeout(() => status.classList.remove('just-completed'), 420);
+  });
+}
+
+let switchGen = 0;
+function switchPanels(ev, selector, idFor) {
+  const btn = ev.target.closest(selector);
+  if (!btn || !animate || reduceMotion()) return;
+  const next = document.getElementById(idFor(btn));
+  const current = document.querySelector(selector === '[data-tab]' ? '.tabpage.active' : '.editor-pane.active');
+  if (!next || !current || next === current) return;
+  ev.stopPropagation();
+  const gen = ++switchGen;
+  const tabs = selector === '[data-tab]' ? '.tab' : '[data-editor-tab]';
+  const pages = selector === '[data-tab]' ? '.tabpage' : '.editor-pane';
+  const apply = () => {
+    if (gen !== switchGen) return;
+    next.style.opacity = '0';
+    next.style.transform = 'translateY(8px)';
+    document.querySelectorAll(tabs).forEach((node) => {
+      const on = node === btn;
+      node.classList.toggle('active', on);
+      if (node.hasAttribute('aria-selected')) node.setAttribute('aria-selected', String(on));
+    });
+    document.querySelectorAll(pages).forEach((node) => node.classList.toggle('active', node === next));
+    current.style.opacity = '';
+    current.style.transform = '';
+    try {
+      Promise.resolve(animate(next, { opacity: 1, transform: 'translateY(0px)' }, { duration: 0.26 })).finally(() => {
+        if (gen !== switchGen) return;
+        next.style.opacity = '';
+        next.style.transform = '';
+      });
+    } catch (err) {
+      next.style.opacity = '';
+      next.style.transform = '';
+    }
+  };
+  let applied = false;
+  const go = () => { if (applied || gen !== switchGen) return; applied = true; apply(); };
+  try {
+    Promise.resolve(animate(current, { opacity: 0, transform: 'translateY(-8px)' }, { duration: 0.18 })).then(go).catch(go);
+  } catch (err) { go(); }
+  setTimeout(go, 280);
+}
+
+document.addEventListener('click', (ev) => switchPanels(ev, '[data-tab]', (btn) => 'page-' + btn.dataset.tab), true);
+document.addEventListener('click', (ev) => switchPanels(ev, '[data-editor-tab]', (btn) => 'editor-' + btn.dataset.editorTab), true);
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function startMotion() {
+  try {
+    const motion = await import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm');
+    animate = motion.animate;
+  } catch (err) { console.warn('Motion did not load', err); }
+  try {
+    await loadScript('https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js');
+    const lucide = window.lucide;
+    createIcons = lucide.createIcons;
+    iconSet = lucide.icons;
+  } catch (err) { console.warn('Lucide did not load', err); }
+  wireDialog(animate);
+  paint();
+}
+startMotion();
+
+</script>
+</body></html>
 <style>
 #standardCalendar .overview-remove{position:absolute!important;right:0!important;top:0!important;z-index:30!important;width:28px!important;height:28px!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
 #standardCalendar .overview-lesson{pointer-events:auto}
