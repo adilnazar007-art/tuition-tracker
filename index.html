@@ -434,16 +434,24 @@ html,body{background:#000000!important;color:#ffffff!important}
 const initial=[];
 const EMBEDDED_BACKUP={regular:[],extras:[],weeks:{}};const KEY='tuition_tracker_v20_records',OLD='tuition_tracker_v6_records';const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=n=>Number(n)||0;const money=n=>'S$'+num(n).toLocaleString('en-SG',{minimumFractionDigits:2,maximumFractionDigits:2});const income=r=>r.type==='fixed'?num(r.rate):num(r.rate)*num(r.hours);const pad=n=>String(n).padStart(2,'0');const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;const fromIso=s=>new Date(s+'T12:00:00');const plusDays=(s,n)=>{let d=fromIso(s);d.setDate(d.getDate()+n);return iso(d)};const monday=s=>{let d=fromIso(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return iso(d)};const fmt=s=>s?new Date('2000-01-01T'+s+':00').toLocaleTimeString('en-SG',{hour:'numeric',minute:'2-digit'}):'Time TBC';const dayIndex=d=>days.indexOf(d)<0?7:days.indexOf(d);const ordered=arr=>arr.slice().sort((a,b)=>dayIndex(a.day)-dayIndex(b.day)||(a.start||'99:99').localeCompare(b.start||'99:99')||String(a.student).localeCompare(String(b.student)));
 const fresh=()=>({regular:structuredClone(initial),extras:[],weeks:{}});let data;try{data=JSON.parse(localStorage.getItem(KEY));if(!data){data=structuredClone(EMBEDDED_BACKUP)}}catch{data=fresh()};if(!Array.isArray(data.regular)||!Array.isArray(data.extras))data=fresh();if(!data.weeks||typeof data.weeks!=='object')data.weeks={};const fixNames={'Aatif':'Aadit','Aadit':'Aadit','Sharvan':'Sharvind','Trisha':'Tricia','Aaran':'Aarin'};data.regular.forEach(r=>{if(fixNames[r.student])r.student=fixNames[r.student];if(r.id===1&&r.student==='Aadit')r.student='Aadit';if(r.id===2||r.id===3){if(r.student==='Advet')r.student='Advait'}});let currentWeek=monday(iso(new Date()));let lastCalendarWeek=currentWeek;let followingCurrentWeek=true;
-const undoStack=[];let lastSaved=localStorage.getItem(KEY)||JSON.stringify(data);let restoringUndo=false;
-function save(){
+const undoStack=[];let lastSaved=localStorage.getItem(KEY)||JSON.stringify(data);let restoringUndo=false;let allowUndo=false;
+function persist(recordUndo){
  const next=JSON.stringify(data);
  const previousSaved=lastSaved;
- if(!restoringUndo && next!==lastSaved){undoStack.push(lastSaved);if(undoStack.length>40)undoStack.shift();}
+ if(next===previousSaved){if(document.getElementById('undoBtn'))document.getElementById('undoBtn').disabled=!undoStack.length;return;}
+ if(recordUndo){undoStack.push(previousSaved);if(undoStack.length>40)undoStack.shift();}
  localStorage.setItem(KEY,next);lastSaved=next;
- if(typeof window.queueCloudSave==='function' && next!==previousSaved) window.queueCloudSave(next);
+ if(typeof window.queueCloudSave==='function') window.queueCloudSave(next);
  if(document.getElementById('undoBtn'))document.getElementById('undoBtn').disabled=!undoStack.length;
 }
+function save(){
+ // Bring stored current and future weeks in line with recurring lessons before
+ // writing, so one edit is a single undo step. Identical data does not write.
+ if(!restoringUndo) reconcileUpcomingWeeks();
+ persist(allowUndo && !restoringUndo);
+}
 save();
+allowUndo=true;
 function undoLastChange(){
  if(!undoStack.length)return;
  try{const prior=undoStack.pop();const restored=JSON.parse(prior);
@@ -471,6 +479,7 @@ function cancelOverviewLesson(button){
  if(record.status==='cancelled')return;
  if(!window.confirm('Cancel this lesson for this week only?'))return;
  record.status='cancelled';
+ markManual(record);
  save();
  hideHover();
  if(typeof connectorSvg!=='undefined'&&connectorSvg)connectorSvg.style.display='none';
@@ -562,6 +571,7 @@ function renderStandard(){
      if(!record||!proposal)return;
      if(!proposal.valid){alert('This lesson would extend past midnight.');return}
      record.date=proposal.date;record.start=proposal.start;record.end=proposal.end;
+     markManual(record);
      dragRecord=null;save();renderWeek();renderExtras();
    });
  });
@@ -588,23 +598,110 @@ function showOverviewDropPreview(row,p){
  positionBubble(preview,r,r.top);
 }
 function fmtMinutes(m){if(m===null||m===undefined)return 'Time TBC';return fmt(pad(Math.floor(m/60)%24)+':'+pad(m%60))}
-function ensureWeek(key){
- // Reconcile newly added recurring lessons into an already-created weekly snapshot.
- // Existing entries, including moved/cancelled lessons, are never overwritten.
+function isWeekKey(key){return /^\d{4}-\d{2}-\d{2}$/.test(key)}
+function entryRegularId(entry){
+ if(!entry||typeof entry!=='object')return null;
+ if(entry.regularId!=null&&entry.regularId!=='')return String(entry.regularId);
+ if(typeof entry.uid==='string'&&entry.uid.startsWith('r-')&&entry.uid.length>2)return entry.uid.slice(2);
+ return null;
+}
+function isRegularEntry(entry){
+ if(!entry||typeof entry!=='object'||entry.kind==='extra')return false;
+ if(entry.kind==='regular')return true;
+ return entryRegularId(entry)!=null;
+}
+// Completed, cancelled, or explicitly edited for this week only. Those stay put.
+function weekEntryPreserved(entry){
+ if(entry.manual)return true;
+ const status=entry.status||'planned';
+ return status==='completed'||status==='cancelled';
+}
+function markManual(record){
+ if(!record||record.kind==='extra')return;
+ if(record.kind==='regular'||record.regularId!=null||(typeof record.uid==='string'&&record.uid.startsWith('r-')))record.manual=true;
+}
+function freshRegularEntry(r,key){
+ return {uid:'r-'+r.id,regularId:r.id,date:plusDays(key,dayIndex(r.day)),student:r.student,subject:r.subject,start:r.start,end:r.end,hours:num(r.hours),rate:num(r.rate),type:r.type,status:'planned',kind:'regular'};
+}
+function applyTemplate(entry,r,key){
+ const template=freshRegularEntry(r,key);
  let changed=false;
- if(!data.weeks[key]){data.weeks[key]=[];changed=true;}
- const snapshot=data.weeks[key];
- const currentMonday=monday(iso(new Date()));
- if(key>=currentMonday){
-   const existing=new Set(snapshot.filter(e=>e.kind==='regular').map(e=>String(e.regularId)));
-   for(const r of data.regular){
-     if(!r.day||existing.has(String(r.id)))continue;
-     snapshot.push({uid:'r-'+r.id,regularId:r.id,date:plusDays(key,dayIndex(r.day)),student:r.student,subject:r.subject,start:r.start,end:r.end,hours:num(r.hours),rate:num(r.rate),type:r.type,status:'planned',kind:'regular'});
-     existing.add(String(r.id));changed=true;
-   }
+ for(const f of ['date','student','subject','start','end','type']){
+  if((entry[f]??'')!==(template[f]??'')){entry[f]=template[f];changed=true;}
  }
- if(changed)save();
- return snapshot;
+ for(const f of ['hours','rate']){
+  if(num(entry[f])!==num(template[f])){entry[f]=template[f];changed=true;}
+ }
+ return changed;
+}
+// Past weeks are left exactly as stored. Current and future weeks follow Manage Lessons,
+// except preserved occurrences. Returns true only when the stored week actually changes.
+function reconcileWeek(key){
+ if(!isWeekKey(key))return false;
+ const currentMonday=monday(iso(new Date()));
+ const exists=Object.prototype.hasOwnProperty.call(data.weeks,key);
+ if(key<currentMonday){
+  if(!exists){data.weeks[key]=[];return true;}
+  if(!Array.isArray(data.weeks[key])){data.weeks[key]=[];return true;}
+  return false;
+ }
+ let changed=false;
+ if(!exists||!Array.isArray(data.weeks[key])){data.weeks[key]=[];changed=true;}
+ const snapshot=data.weeks[key];
+ const regularById=new Map();
+ for(const r of data.regular)regularById.set(String(r.id),r);
+ const occupied=new Set();
+ for(const entry of snapshot){
+  if(!isRegularEntry(entry))continue;
+  const id=entryRegularId(entry);
+  if(id!=null&&weekEntryPreserved(entry))occupied.add(id);
+ }
+ const kept=[];
+ const seenAuto=new Set();
+ for(const entry of snapshot){
+  if(!entry||typeof entry!=='object'||!isRegularEntry(entry)){kept.push(entry);continue;}
+  const id=entryRegularId(entry);
+  if(id==null){kept.push(entry);continue;}
+  if(weekEntryPreserved(entry)){kept.push(entry);continue;}
+  if(occupied.has(id)||seenAuto.has(id)){changed=true;continue;}
+  const source=regularById.get(id);
+  if(!source||!source.day){changed=true;continue;}
+  seenAuto.add(id);
+  if(applyTemplate(entry,source,key))changed=true;
+  kept.push(entry);
+ }
+ for(const r of data.regular){
+  if(!r.day)continue;
+  const id=String(r.id);
+  if(occupied.has(id)||seenAuto.has(id))continue;
+  kept.push(freshRegularEntry(r,key));
+  seenAuto.add(id);
+  changed=true;
+ }
+ if(!changed)return false;
+ data.weeks[key]=kept;
+ return true;
+}
+function reconcileUpcomingWeeks(){
+ const currentMonday=monday(iso(new Date()));
+ let changed=false;
+ for(const key of Object.keys(data.weeks)){
+  if(isWeekKey(key)&&key>=currentMonday&&reconcileWeek(key))changed=true;
+ }
+ return changed;
+}
+function ensureWeek(key){
+ let changed=reconcileWeek(key);
+ const currentMonday=monday(iso(new Date()));
+ if(isWeekKey(key)&&key>=currentMonday){
+  for(const other of Object.keys(data.weeks)){
+   if(other!==key&&isWeekKey(other)&&other>=currentMonday&&reconcileWeek(other))changed=true;
+  }
+ }
+ // Viewing a week can materialise it. That derived update is not a user undo step,
+ // and persist() skips the write entirely when nothing changed.
+ if(changed&&!restoringUndo)persist(false);
+ return Array.isArray(data.weeks[key])?data.weeks[key]:[];
 }
 function weekEntries(){let regular=ensureWeek(currentWeek);let extras=data.extras.filter(e=>monday(e.date)===currentWeek).map(e=>({...e,uid:'e-'+e.id,kind:'extra',subject:'Impromptu',type:'hourly'}));return [...regular,...extras].map(e=>({...e,day:days[(fromIso(e.date).getDay()+6)%7]})).sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'99:99').localeCompare(b.start||'99:99'))}
 function findWeekRecord(uid){
@@ -614,7 +711,7 @@ function findWeekRecord(uid){
 function moveLesson(uid,newDate){
  const r=findWeekRecord(uid);if(!r)return;
  if(monday(newDate)!==currentWeek){alert('Choose a date within the selected week.');return;}
- r.date=newDate;save();renderWeek();renderExtras();
+ r.date=newDate;markManual(r);save();renderWeek();renderExtras();
 }
 function renderWeek(){
  renderStandard();
@@ -642,17 +739,18 @@ function renderWeek(){
 
 function renderExtras(){$('extraBody').innerHTML=data.extras.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.student)}</td><td>${esc(fmt(e.start))}</td><td>${e.hours}</td><td>${money(e.rate)}/hr</td><td>${esc(e.status)}</td><td class="money">${money(e.rate*e.hours)}</td><td><button class="remove" data-extra-remove="${e.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="8">No impromptu lessons yet.</td></tr>'}
 function renderStats(){let regular=data.regular.reduce((s,r)=>s+income(r),0),hours=data.regular.reduce((s,r)=>s+num(r.hours),0);$('weeklyEarn').textContent=money(regular);$('weeklyHours').textContent=hours+' hrs';$('month').textContent=money(regular*4);$('year').textContent=money(regular*52)}function render(){renderRegular();renderStandard();renderStats();renderExtras();renderWeek()}
-$('regularBody').addEventListener('change',e=>{let t=e.target,id=Number(t.dataset.id),field=t.dataset.field;if(!id||!field)return;let r=data.regular.find(x=>x.id===id);if(!r)return;r[field]=['rate','hours'].includes(field)?Math.max(0,num(t.value)):t.value;if(['day','start','end'].includes(field))r.review='';save();render()});$('regularBody').addEventListener('click',e=>{let id=Number(e.target.dataset.remove);if(id&&confirm('Delete regular lesson? Existing weekly snapshots will remain.')){data.regular=data.regular.filter(r=>r.id!==id);save();render()}});$('search').addEventListener('input',renderRegular);$('add').addEventListener('click',()=>{data.regular.push({id:Date.now(),student:'New student',subject:'',type:'hourly',rate:40,hours:1.5,day:'',start:'',end:'',review:''});save();render()});
+$('regularBody').addEventListener('change',e=>{let t=e.target,id=Number(t.dataset.id),field=t.dataset.field;if(!id||!field)return;let r=data.regular.find(x=>x.id===id);if(!r)return;r[field]=['rate','hours'].includes(field)?Math.max(0,num(t.value)):t.value;if(['day','start','end'].includes(field))r.review='';save();render()});$('regularBody').addEventListener('click',e=>{let id=Number(e.target.dataset.remove);if(id&&confirm('Delete this regular lesson? It will disappear from this week and later weeks. Past weeks are kept, along with any occurrence you completed, cancelled, or edited for one week.')){data.regular=data.regular.filter(r=>r.id!==id);save();render()}});$('search').addEventListener('input',renderRegular);$('add').addEventListener('click',()=>{data.regular.push({id:Date.now(),student:'New student',subject:'',type:'hourly',rate:40,hours:1.5,day:'',start:'',end:'',review:''});save();render()});
 $('weekBody').addEventListener('change',e=>{
  const el=e.target,field=el.dataset.weekEdit,uid=el.dataset.uid;
  if(!field||!uid)return;
  const rec=findWeekRecord(uid);if(!rec)return;
  if(field==='date'&&monday(el.value)!==currentWeek){alert('Date must stay within the selected week.');renderWeek();return;}
  rec[field]=el.value;
- // Date/time changes are per-week overrides. Preserve original recurring timetable.
+ // Date and time changes apply to this week only, and must survive later edits in Manage Lessons.
+ markManual(rec);
  save();renderWeek();renderExtras();
 });
-$('weekBody').addEventListener('change',e=>{let uid=e.target.dataset.status;if(!uid)return;let status=e.target.value;if(uid.startsWith('e-')){let r=data.extras.find(x=>x.id===Number(uid.slice(2)));if(r)r.status=status}else{let r=ensureWeek(currentWeek).find(x=>x.uid===uid);if(r)r.status=status}save();renderWeek();renderExtras()});$('prev').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,-7);renderWeek()};$('next').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,7);renderWeek()};$('today').onclick=()=>{followingCurrentWeek=true;currentWeek=monday(iso(new Date()));renderWeek()};
+$('weekBody').addEventListener('change',e=>{let uid=e.target.dataset.status;if(!uid)return;let status=e.target.value;if(uid.startsWith('e-')){let r=data.extras.find(x=>x.id===Number(uid.slice(2)));if(r)r.status=status}else{let r=ensureWeek(currentWeek).find(x=>x.uid===uid);if(r){r.status=status;markManual(r)}}save();renderWeek();renderExtras()});$('prev').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,-7);renderWeek()};$('next').onclick=()=>{followingCurrentWeek=false;currentWeek=plusDays(currentWeek,7);renderWeek()};$('today').onclick=()=>{followingCurrentWeek=true;currentWeek=monday(iso(new Date()));renderWeek()};
 $('extraDate').value=iso(new Date());$('extraForm').addEventListener('submit',e=>{e.preventDefault();let hours=num($('extraHours').value);if(hours<=0)return alert('Hours must be greater than zero');let entry={id:Date.now(),student:$('extraStudent').value.trim(),date:$('extraDate').value,start:$('extraStart').value,hours,rate:num($('extraRate').value),status:$('extraStatus').value};data.extras.push(entry);currentWeek=monday(entry.date);followingCurrentWeek=currentWeek===monday(iso(new Date()));save();render();$('extraForm').reset();$('extraDate').value=iso(new Date());$('extraHours').value=1.5;$('extraRate').value=40});$('extraBody').addEventListener('click',e=>{let id=Number(e.target.dataset.extraRemove);if(id&&confirm('Delete this impromptu lesson?')){data.extras=data.extras.filter(x=>x.id!==id);save();render()}});
 
 // V8 calendar and schedule collision layer. All changes remain scoped to dated weekly records.
@@ -764,6 +862,7 @@ function renderTimeCalendar(){
    if(!rec||!proposal)return;
    if(!proposal.valid){alert('Lesson would extend past midnight. Choose an earlier slot.');return}
    rec.date=proposal.date;rec.start=proposal.start;rec.end=proposal.end;
+   markManual(rec);
    dragRecord=null;save();renderWeek();renderExtras();
   });
  });
@@ -801,6 +900,7 @@ function saveEditedLesson(ev){
  else r=(data.weeks[editingWeek]||[]).find(x=>x.uid===editingUid);
  if(!r){alert('This lesson could not be found in the saved week. No changes were made.');return;}
  r.date=date;r.start=start;r.end=end;r.status=$('editStatus').value;
+ if(!editingUid.startsWith('e-'))markManual(r);
  save();$('lessonDialog').close();editingUid=null;editingWeek=null;
  render();
 }
@@ -808,8 +908,8 @@ $('lessonEditForm').addEventListener('submit',saveEditedLesson);
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('undoBtn').onclick=undoLastChange;$('export').onclick=()=>download('tuition-tracker-v17-backup.json',JSON.stringify(data,null,2),'application/json');$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!Array.isArray(obj.regular)||!Array.isArray(obj.extras))throw Error('Invalid backup');if(confirm('Replace current data with this backup?')){data={regular:obj.regular,extras:obj.extras,weeks:obj.weeks||{}};save();render()}}catch(err){alert('Import failed: '+err.message)}e.target.value=''};$('csv').onclick=()=>{let rows=[['Student','Subject','Rate type','Rate SGD','Hours/week','Day','Start','End','Weekly earnings'],...ordered(data.regular).map(r=>[r.student,r.subject,r.type,r.rate,r.hours,r.day,r.start,r.end,income(r)])];download('tuition-regular.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')};$('reset').onclick=()=>{if(confirm('Restore the uploaded backup and erase subsequent changes? Export a backup first.')){data=structuredClone(EMBEDDED_BACKUP);save();render()}};document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id==='page-'+btn.dataset.tab));}));render();
 
 // Automatically follow the laptop's current Monday-Sunday week, unless browsing history.
-// Weekly records are immutable snapshots of the recurring timetable once created;
-// individual changes are saved in their own dated week and never carried forward.
+// Past weeks stay as recorded. This week and later weeks follow Manage Lessons, except
+// occurrences that were completed, cancelled, or edited for that specific week.
 function checkCalendarRollover(){
  const liveWeek=monday(iso(new Date()));
  if(liveWeek!==lastCalendarWeek){
@@ -832,8 +932,8 @@ function updateLiveHeader(){
  const today=iso(now),todayWeek=monday(today),candidates=[];
  for(let w=0;w<3;w++){
   const week=plusDays(todayWeek,w*7);
-  // Existing snapshots take precedence. Future weeks without snapshots use recurring template.
-  const rows=data.weeks[week]||data.regular.filter(r=>r.day).map(r=>({date:plusDays(week,dayIndex(r.day)),start:r.start,student:r.student,subject:r.subject,status:'planned'}));
+  // Weeks already opened are refreshed from recurring lessons first. Unopened weeks use the template, without creating a snapshot.
+  const rows=(data.weeks&&Array.isArray(data.weeks[week]))?ensureWeek(week):data.regular.filter(r=>r.day).map(r=>({date:plusDays(week,dayIndex(r.day)),start:r.start,student:r.student,subject:r.subject,status:'planned'}));
   for(const r of rows){if(r.status==='cancelled'||r.status==='completed'||!r.start||!r.date)continue;const when=new Date(r.date+'T'+r.start+':00');if(when>now)candidates.push({when,student:r.student,subject:r.subject})}
   for(const r of data.extras){if(monday(r.date)!==week||r.status==='cancelled'||r.status==='completed'||!r.start)continue;const when=new Date(r.date+'T'+r.start+':00');if(when>now)candidates.push({when,student:r.student,subject:'Impromptu'})}
  }
