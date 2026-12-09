@@ -3125,4 +3125,137 @@ if(!window.__v8Keep){window.__v8Keep=new MutationObserver(function(){var a=docum
  requestAnimationFrame(function(){updateNow();setTimeout(updateNow,350)});
 })();
 </script>
+<style id="v9-style">
+/* ===== v9: everything outside the tables fits the screen; cleaner date + next-lesson strip; 2-tab bars ===== */
+/* Tab bars: two tabs -> two equal halves (v8 used a 3-column grid, so tabs sat in the left 2/3 and the indicator was misaligned) */
+nav.tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+nav.tabs::after{width:50%!important}
+.editor-subtabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:100%!important}
+.editor-subtab{width:100%!important;min-width:0!important;flex:none!important;text-align:center!important;white-space:nowrap}
+
+/* v9 strip (date + next lesson), one slim bar on phone and desktop */
+.live-status>.v9-strip{grid-column:1/-1;display:flex;align-items:center;gap:18px;min-width:0;max-width:100%;box-sizing:border-box;
+ padding:12px 18px;border:1px solid #1c1e22;border-radius:12px;background:linear-gradient(90deg,rgba(0,229,255,.05),rgba(255,255,255,.012) 45%,transparent);
+ font-family:"Geist",system-ui,sans-serif}
+.v9-strip .v9-date{flex:none;display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.v9-strip .v9-k{display:block;font:500 9.5px/1 "Geist",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7f8791}
+.v9-strip .v9-d{font:500 19px/1.15 "Geist",system-ui,sans-serif;color:#f4f6f8;letter-spacing:0}
+.v9-strip .v9-sep{flex:none;align-self:stretch;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.16),transparent)}
+.v9-strip .v9-next{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.v9-strip .v9-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0;font:400 16px/1.25 "Geist",system-ui,sans-serif;color:#c9ced6}
+.v9-strip .v9-who{font-weight:600;color:#00E5FF;text-shadow:0 0 12px rgba(0,229,255,.35);overflow-wrap:anywhere}
+.v9-strip .v9-when{white-space:nowrap;color:#e6e9ee}
+.v9-strip .v9-dot{color:#5b626c}
+.v9-strip .v9-none{color:#8d939c;font-weight:400}
+.live-status.v9-on>.status-tile{display:none!important}
+
+@media (max-width:600px){
+ /* header: every button is a clean 34px icon button (production "Sign out" text was leaking out of its 32px box) */
+ main.shell>header{flex-wrap:wrap!important;gap:4px 8px!important}
+ main.shell>header>div:first-child{flex:1 1 auto;min-width:0}
+ main.shell>header h1{font-size:16px!important;letter-spacing:.16em!important}
+ main.shell>header #undoBtn,main.shell>header #backupBtn,main.shell>header #signOut{
+  flex:0 0 34px!important;width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;
+  padding:0!important;margin:0!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;gap:0!important;overflow:hidden!important;
+  display:inline-grid!important;grid-template-columns:1fr!important;place-items:center!important;border-radius:9px!important}
+ main.shell>header #undoBtn svg,main.shell>header #backupBtn svg,main.shell>header #signOut svg{width:16px!important;height:16px!important;margin:0!important}
+ main.shell>header #syncStatus{order:9!important;flex:0 0 100%!important;width:auto!important;max-width:none!important}
+
+ /* strip on phone: compact, two short lines at most, never cut off */
+ main.shell .live-status{display:block!important;margin:0 0 6px!important;padding:0!important;background:none!important;border:0!important}
+ .live-status>.v9-strip{gap:12px;padding:7px 12px;border-radius:10px}
+ .v9-strip .v9-date{gap:2px}
+ .v9-strip .v9-k{font-size:8.5px;letter-spacing:.18em}
+ .v9-strip .v9-d{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+ .v9-strip .v9-next{gap:2px}
+ .v9-strip .v9-line{font-size:12.5px;gap:1px 6px}
+
+ /* lessons: count + search + add on tidy rows that fit */
+ #page-lessons .panel{padding:12px!important}
+ #editor-regular .head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;padding:0 0 10px!important}
+ #editor-regular .head>.toolbar{display:contents!important}
+ #editor-regular .head>div:first-child{grid-column:1;order:2;align-self:center}
+ #editor-regular #search{grid-column:1/-1;order:1;width:100%!important;min-width:0!important;height:38px!important;font-size:16px!important;padding:0 12px!important}
+ #editor-regular #add{grid-column:2;order:3;width:auto!important;height:38px!important;min-height:38px!important;padding:0 14px!important;font-size:12px!important;white-space:nowrap!important;justify-self:end}
+ #editor-regular #count.pill{font-size:10.5px!important}
+
+ /* tables scroll inside their own wrapper only */
+ #page-lessons .scroll{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ #page-lessons .panel,#page-lessons .editor-pane,#page-lessons{max-width:100%;min-width:0}
+ #extraForm .formgrid{min-width:0}
+ #extraForm .formgrid .field,#extraForm input,#extraForm select{min-width:0;max-width:100%}
+}
+</style>
+<style id="v9b-style">
+.v9-strip .v9-d-short{display:none}
+@media (max-width:600px){
+ .v9-strip .v9-d-short{display:inline}
+ .v9-strip .v9-d-full{display:none}
+}
+</style>
+<style id="v9c-style">
+@media (max-width:600px){
+ /* phone strip: "Next" prefix inline, small caps muted */
+ .v9-strip .v9-next>.v9-k{display:inline-block;order:-1;align-self:center;margin-right:2px}
+ .v9-strip .v9-next{flex-direction:row;align-items:baseline;gap:6px;flex-wrap:wrap}
+ .v9-strip .v9-line{flex:1 1 auto}
+}
+</style>
+<style id="v9d-style">
+@media (min-width:601px){
+ .live-status>.v9-strip{gap:22px;padding:13px 22px}
+ .v9-strip .v9-next{margin-left:auto;align-items:flex-end;text-align:right}
+ .v9-strip .v9-line{justify-content:flex-end}
+}
+</style>
+<style id="v9e-style">
+@media (min-width:601px){
+ #editor-regular .head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+ #editor-regular .head>.toolbar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;margin-left:auto}
+ #editor-regular .toolbar #search{width:280px!important;min-width:0!important;flex:0 1 280px!important}
+ #editor-regular .toolbar #add{flex:none!important;width:auto!important}
+}
+</style>
+<script id="v9-ui">
+(function(){
+ 'use strict';
+ var box=document.querySelector('.live-status');
+ if(!box) return;
+ var strip=document.createElement('div');
+ strip.className='v9-strip';
+ box.appendChild(strip);
+ box.classList.add('v9-on');
+ var E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ function paint(){
+  var now=new Date(),clock=document.getElementById('liveClock'),up=document.getElementById('nextLesson');
+  if(!clock||!up) return;
+  var md=clock.querySelector('.m-d');
+  var shortD=md?md.textContent:now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'');
+  var full=clock.querySelector('b.em');
+  var fullD=full?full.textContent:now.toLocaleDateString('en-SG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  var ems=up.querySelectorAll('b.em');
+  var next;
+  if(ems.length>=3){
+   var day=ems[1].textContent.replace(/,/g,'').trim();
+   var todayTxt=(DOW[now.getDay()]+' '+now.getDate()+' '+MON[now.getMonth()]);
+   var tmr=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+   var tmrTxt=(DOW[tmr.getDay()]+' '+tmr.getDate()+' '+MON[tmr.getMonth()]);
+   var dl=day.toLowerCase();
+   var dayLabel=dl===todayTxt.toLowerCase()?'Today':(dl===tmrTxt.toLowerCase()?'Tomorrow':day);
+   next='<span class="v9-who">'+E(ems[0].textContent)+'</span><span class="v9-when">'+E(dayLabel)+' · '+E(ems[2].textContent)+'</span>';
+  }else{
+   next='<span class="v9-none">No upcoming lessons</span>';
+  }
+  var html='<div class="v9-date"><span class="v9-k">Today</span><span class="v9-d"><span class="v9-d-short">'+E(shortD)+'</span><span class="v9-d-full">'+E(fullD)+'</span></span></div>'
+   +'<span class="v9-sep" aria-hidden="true"></span>'
+   +'<div class="v9-next"><span class="v9-k">Next lesson</span><span class="v9-line">'+next+'</span></div>';
+  if(strip.innerHTML!==html) strip.innerHTML=html;
+ }
+ var orig=updateLiveHeader;
+ updateLiveHeader=function(){var r=orig.apply(this,arguments);try{paint()}catch(e){console.error(e)}return r};
+ paint();
+})();
+</script>
 
