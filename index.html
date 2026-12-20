@@ -3258,4 +3258,360 @@ nav.tabs::after{width:50%!important}
  paint();
 })();
 </script>
+<style id="v10-tasks-style">
+#v10TasksPanel{
+  height:220px!important;
+  min-height:220px!important;
+  max-height:220px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  margin:0 0 16px 0!important;
+  padding:0!important;
+  background:#0c0d10!important;
+  border:1px solid var(--line,rgba(255,255,255,0.1))!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+}
+#v10TasksPanel .v10-head{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line-soft,rgba(255,255,255,0.06));
+}
+#v10TasksPanel .v10-title{
+  margin:0;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.2px;
+  color:#f2f2f5;
+}
+#v10TasksPanel .v10-count{
+  font-size:11px;
+  color:var(--muted,#8e949d);
+  font-weight:600;
+}
+#v10TasksPanel .v10-list{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  padding:6px 12px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+#v10TasksPanel .v10-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 8px;
+  border-radius:8px;
+  border-bottom:1px solid var(--line-soft,rgba(255,255,255,0.05));
+  cursor:pointer;
+  transition:background .15s;
+}
+#v10TasksPanel .v10-item:last-child{border-bottom:0}
+#v10TasksPanel .v10-item:hover{background:rgba(255,255,255,0.04)}
+#v10TasksPanel .v10-item.done{opacity:.48}
+#v10TasksPanel .v10-item.done .v10-text{text-decoration:line-through}
+#v10TasksPanel .v10-chk{
+  width:15px;height:15px;
+  margin:0;flex:0 0 auto;
+  accent-color:#79d7b4;
+  cursor:pointer;
+}
+#v10TasksPanel .v10-badge{
+  flex:0 0 auto;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+  padding:2px 6px;
+  border-radius:5px;
+  border:1px solid rgba(255,255,255,0.12);
+  color:#d6dce4;
+  background:rgba(255,255,255,0.05);
+}
+#v10TasksPanel .v10-badge.prep{
+  color:#f5c57a;
+  border-color:rgba(245,197,122,0.28);
+  background:rgba(245,197,122,0.08);
+}
+#v10TasksPanel .v10-badge.hw{
+  color:#79d7b4;
+  border-color:rgba(121,215,180,0.28);
+  background:rgba(121,215,180,0.08);
+}
+#v10TasksPanel .v10-text{
+  flex:1 1 auto;
+  min-width:0;
+  font-size:12.5px;
+  color:#eef1f6;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#v10TasksPanel .v10-when{
+  flex:0 0 auto;
+  font-size:11px;
+  color:var(--muted,#8e949d);
+  white-space:nowrap;
+}
+#v10TasksPanel .v10-empty{
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12.5px;
+  color:var(--muted,#8e949d);
+}
+</style>
+<script id="v10-tasks-autocomplete">
+(function(){
+ 'use strict';
+ var ALIASES={'Aquarius 1':'Rishi','Aquarius 2':'Deekshitha'};
+ var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ function escHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function displayName(raw){
+  var s=String(raw||'').trim();
+  if(ALIASES[s])return ALIASES[s];
+  var base=s.split(/\s*[-–]\s*/)[0].trim();
+  if(ALIASES[base])return ALIASES[base];
+  return base||s;
+ }
+ function nowSGT(){
+  var d=new Date();
+  var parts=new Intl.DateTimeFormat('en-CA',{
+   timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit',
+   hour:'2-digit',minute:'2-digit',hour12:false
+  }).formatToParts(d);
+  var m={};parts.forEach(function(p){m[p.type]=p.value});
+  var h=Number(m.hour);if(h===24)h=0;
+  return {date:m.year+'-'+m.month+'-'+m.day, mins:h*60+Number(m.minute)};
+ }
+ function parseMin(hhmm){
+  if(!/^\d{1,2}:\d{2}$/.test(hhmm||''))return null;
+  var p=hhmm.split(':');return Number(p[0])*60+Number(p[1]);
+ }
+ function endMinOf(e){
+  var sm=parseMin(e.start);if(sm===null)return null;
+  var em=parseMin(e.end);
+  if(em===null||em<=sm){
+   var hrs=Number(e.hours);
+   if(!isFinite(hrs)||hrs<=0)return null;
+   em=sm+Math.round(hrs*60);
+  }
+  return em;
+ }
+ function fmtMin(total){
+  var m=((total%1440)+1440)%1440;
+  var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';
+  var h12=h%12;if(h12===0)h12=12;
+  return h12+':'+String(mm).padStart(2,'0')+' '+ap;
+ }
+ function addDaysIso(isoStr,delta){
+  var p=isoStr.split('-').map(Number);
+  var dt=new Date(Date.UTC(p[0],p[1]-1,p[2]+delta));
+  return dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');
+ }
+ function fmtDayLabel(isoStr,todayIso){
+  if(isoStr===todayIso)return 'Today';
+  if(isoStr===addDaysIso(todayIso,1))return 'Tomorrow';
+  var p=isoStr.split('-').map(Number);
+  var dt=new Date(Date.UTC(p[0],p[1]-1,p[2]));
+  return DOW[dt.getUTCDay()]+' '+dt.getUTCDate()+' '+MON[dt.getUTCMonth()];
+ }
+
+ // 1. Auto-complete finished lessons (planned -> completed once end time in SGT passes)
+ function autoCompletePastLessons(){
+  if(typeof data==='undefined'||!data)return false;
+  var now=nowSGT();
+  var curMon=monday(now.date);
+  var changed=false;
+  var wks=data.weeks||{};
+  Object.keys(wks).forEach(function(wk){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(wk)||wk>curMon)return;
+   var arr=wks[wk];if(!Array.isArray(arr))return;
+   arr.forEach(function(e){
+    if(!e||!e.date)return;
+    var st=e.status||'planned';
+    if(st!=='planned')return;
+    var em=endMinOf(e);if(em===null)return;
+    if(e.date<now.date||(e.date===now.date&&em<=now.mins)){
+     e.status='completed';changed=true;
+    }
+   });
+  });
+  (data.extras||[]).forEach(function(e){
+   if(!e||!e.date)return;
+   var st=e.status||'planned';
+   if(st!=='planned')return;
+   var em=endMinOf(e);if(em===null)return;
+   if(e.date<now.date||(e.date===now.date&&em<=now.mins)){
+    e.status='completed';changed=true;
+   }
+  });
+  if(changed&&typeof persist==='function'&&!window.restoringUndo){
+   try{persist(false)}catch(err){console.error(err)}
+  }
+  return changed;
+ }
+
+ // 2. Compute Prep (day-before 4:00 PM) & HW (same-day +15m) tasks for the selected week
+ function buildWeekTasks(weekMon){
+  var weekEnd=addDaysIso(weekMon,6);
+  var nextMon=addDaysIso(weekMon,7);
+  var entries=[];
+  function collectWeek(wk){
+   var reg=(data.weeks&&Array.isArray(data.weeks[wk]))?data.weeks[wk]:[];
+   if(!reg.length&&typeof freshRegularEntry==='function'){
+    reg=(data.regular||[]).filter(function(r){return r&&r.day}).map(function(r){return freshRegularEntry(r,wk)});
+   }
+   reg.forEach(function(e){if(e&&e.status!=='cancelled'&&e.date&&e.start)entries.push(e)});
+   (data.extras||[]).forEach(function(e){
+    if(e&&e.status!=='cancelled'&&e.date&&e.start&&monday(e.date)===wk)entries.push(e);
+   });
+  }
+  collectWeek(weekMon);
+  collectWeek(nextMon); // captures Sunday 4:00 PM prep for next Monday's Aryan/Advaith class
+
+  var tasks=[];
+  var prepSeen={};
+  var hwByStudentDay={};
+
+  entries.forEach(function(e){
+   var stu=displayName(e.student);
+   var stuLow=stu.toLowerCase();
+   var em=endMinOf(e);if(em===null)return;
+   var p=e.date.split('-').map(Number);
+   var dow=new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay(); // 0=Sun..3=Wed..6=Sat
+
+   // Rule A: Day-before 4:00 PM prep for Aryan & Advaith
+   if(stuLow==='aryan'||stuLow==='advaith'||stuLow==='advait'){
+    var prepDate=addDaysIso(e.date,-1);
+    if(prepDate>=weekMon&&prepDate<=weekEnd){
+     var canonStu=(stuLow==='advait'?'Advaith':stu);
+     var subj=(e.subject&&e.subject!=='Impromptu')?e.subject:'';
+     var pKey='prep|'+canonStu+'|'+e.date+'|'+(subj||'class');
+     if(!prepSeen[pKey]){
+      prepSeen[pKey]=true;
+      var label=canonStu==='Aryan'
+       ?'Aryan — Assign past paper + update Excel'
+       :'Advaith — Send '+(subj?subj+' ':'')+'classwork + update Excel';
+      tasks.push({key:pKey,kind:'prep',badge:'Prep',date:prepDate,mins:16*60,label:label});
+     }
+    }
+   }
+
+   // Rule B: Same-day post-lesson HW (+15 min after last class of the day)
+   if(e.date>=weekMon&&e.date<=weekEnd){
+    if(stuLow==='aryan')return; // Aryan: past-paper prep only
+    if(stuLow==='advaith'||stuLow==='advait'){
+     if(dow!==3)return; // Advaith: combined Maths + Physics HW on Wednesday night only
+     var k='hw|Advaith|'+e.date;
+     if(!hwByStudentDay[k]||em>hwByStudentDay[k].em){
+      hwByStudentDay[k]={key:k,kind:'hw',badge:'HW',date:e.date,em:em,label:'Advaith — Send Maths + Physics HW batches'};
+     }
+     return;
+    }
+    var k2='hw|'+stu+'|'+e.date;
+    if(!hwByStudentDay[k2]||em>hwByStudentDay[k2].em){
+     hwByStudentDay[k2]={key:k2,kind:'hw',badge:'HW',date:e.date,em:em,label:stu+' — Send HW'};
+    }
+   }
+  });
+
+  Object.keys(hwByStudentDay).forEach(function(k){
+   var t=hwByStudentDay[k];
+   tasks.push({key:t.key,kind:t.kind,badge:t.badge,date:t.date,mins:t.em+15,label:t.label});
+  });
+
+  var doneMap=(data&&data.taskDone&&typeof data.taskDone==='object')?data.taskDone:{};
+  tasks.sort(function(a,b){
+   var da=doneMap[a.key]?1:0,db=doneMap[b.key]?1:0;
+   if(da!==db)return da-db;
+   if(a.date!==b.date)return a.date<b.date?-1:1;
+   return a.mins-b.mins;
+  });
+  return tasks;
+ }
+
+ // 3. Mount fixed-dimensions Tasks panel at top of #page-history
+ var pageHistory=document.getElementById('page-history');
+ if(pageHistory&&!document.getElementById('v10TasksPanel')){
+  var panel=document.createElement('section');
+  panel.id='v10TasksPanel';
+  panel.className='panel';
+  panel.setAttribute('aria-label','Prep and homework tasks');
+  panel.innerHTML='<div class="v10-head"><h2 class="v10-title">Tasks &amp; Reminders</h2><span class="v10-count" id="v10TasksCount"></span></div><div class="v10-list" id="v10TasksList"></div>';
+  pageHistory.insertBefore(panel,pageHistory.firstChild);
+ }
+
+ function renderTasksPanel(){
+  var listEl=document.getElementById('v10TasksList');
+  var cntEl=document.getElementById('v10TasksCount');
+  if(!listEl||!cntEl||typeof currentWeek==='undefined')return;
+  var now=nowSGT();
+  var tasks=buildWeekTasks(currentWeek);
+  var doneMap=(data&&data.taskDone&&typeof data.taskDone==='object')?data.taskDone:{};
+  var remaining=tasks.filter(function(t){return !doneMap[t.key]}).length;
+  cntEl.textContent=tasks.length?(remaining+' left of '+tasks.length):'0 tasks';
+  if(!tasks.length){
+   listEl.innerHTML='<div class="v10-empty">No prep or homework tasks for this week.</div>';
+   return;
+  }
+  listEl.innerHTML=tasks.map(function(t){
+   var checked=!!doneMap[t.key];
+   var when=fmtDayLabel(t.date,now.date)+' · '+fmtMin(t.mins);
+   return '<label class="v10-item'+(checked?' done':'')+'">'
+    +'<input type="checkbox" class="v10-chk" data-task-key="'+escHtml(t.key)+'"'+(checked?' checked':'')+'>'
+    +'<span class="v10-badge '+t.kind+'">'+escHtml(t.badge)+'</span>'
+    +'<span class="v10-text" title="'+escHtml(t.label)+'">'+escHtml(t.label)+'</span>'
+    +'<span class="v10-when">'+escHtml(when)+'</span>'
+    +'</label>';
+  }).join('');
+ }
+
+ var listContainer=document.getElementById('v10TasksList');
+ if(listContainer){
+  listContainer.addEventListener('change',function(ev){
+   var chk=ev.target;
+   if(!chk||!chk.classList.contains('v10-chk'))return;
+   var k=chk.getAttribute('data-task-key');if(!k)return;
+   if(!data.taskDone||typeof data.taskDone!=='object')data.taskDone={};
+   if(chk.checked)data.taskDone[k]=true; else delete data.taskDone[k];
+   if(typeof save==='function')save();
+   renderTasksPanel();
+  });
+ }
+
+ // Hook renderWeek so auto-complete + tasks always refresh together
+ if(typeof renderWeek==='function'){
+  var origRenderWeek=renderWeek;
+  renderWeek=function(){
+   try{autoCompletePastLessons()}catch(e){console.error(e)}
+   var res=origRenderWeek.apply(this,arguments);
+   try{renderTasksPanel()}catch(e){console.error(e)}
+   return res;
+  };
+ }
+
+ // Run immediately and check every 60s so finished classes flip to Completed live
+ try{
+  if(autoCompletePastLessons()&&typeof renderWeek==='function')renderWeek();
+  else renderTasksPanel();
+ }catch(e){console.error(e)}
+
+ setInterval(function(){
+  try{
+   if(autoCompletePastLessons()&&typeof renderWeek==='function')renderWeek();
+  }catch(e){console.error(e)}
+ },60000);
+})();
+</script>
+
 
